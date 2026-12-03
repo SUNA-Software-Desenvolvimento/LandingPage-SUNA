@@ -1,24 +1,147 @@
 /*
-  Jardim de areia: chão de areia rastelada (Manteiga + linhas Toffee),
-  pedras sólidas em Espresso e Cereja, faixas noturnas em Espresso.
-  Para trocar as fontes, altere --font-display e --font-text (veja o README).
+  SUNA Design System — tokens
+  ---------------------------------------------------------------------------
+  Camada 1: paleta oficial da marca (não alterar os valores).
+  Camada 2: tons de apoio derivados da paleta (mesmo matiz, mais claros ou escuros).
+  Camada 3: tokens semânticos — é isso que os componentes usam.
+  Para trocar fontes, altere --font-display / --font-text / --font-mono (veja o README).
 */
 :root {
-  --sand: #e5cfa5; /* Manteiga: areia, chão principal */
-  --sand-light: #f9eed9; /* Linho */
-  --rake: #b78b5a; /* Toffee: sulcos da areia */
-  --stone: #442d1d; /* Espresso: pedras, texto */
-  --stone-deep: #2b1c12; /* neutro de apoio derivado do Espresso */
-  --ember: #a23931; /* Cereja: a pedra de destaque, ações */
-  --ember-dark: #8a2f28; /* neutro de apoio: hover do Cereja */
-  --ink-soft: #6b4a33; /* neutro de apoio: texto secundário sobre areia */
+  /* 1. Paleta oficial */
+  --suna-toffee: #b78b5a;
+  --suna-manteiga: #e5cfa5;
+  --suna-linho: #f9eed9;
+  --suna-espresso: #442d1d;
+  --suna-cereja: #a23931;
 
+  /* 2. Tons de apoio */
+  --linho-50: #fcf7ec; /* superfície elevada sobre Linho */
+  --manteiga-300: #d9bf91; /* areia sombreada, trilhos */
+  --toffee-300: #d4b48a; /* Toffee legível sobre fundo noturno (8.3:1 em espresso-900) */
+  --espresso-600: #6b4a33; /* texto secundário em fundos claros (5.2:1 em Manteiga) */
+  --espresso-800: #35231a; /* faixa noturna intermediária */
+  --espresso-900: #2b1c12; /* noite profunda: rodapé, projetos, hover de botões escuros */
+  --espresso-950: #1f140d; /* cartões sobre a noite profunda */
+  --cereja-700: #8a2f28; /* hover do Cereja */
+
+  /* 3. Tokens semânticos — fundos */
+  --bg-canvas: var(--suna-manteiga); /* chão principal (areia) */
+  --bg-surface: var(--suna-linho); /* faixas de leitura, cartões */
+  --bg-raised: var(--linho-50); /* superfície elevada sobre Linho */
+  --bg-night: var(--suna-espresso); /* faixa noturna */
+  --bg-night-deep: var(--espresso-900);
+  --bg-night-raised: var(--espresso-950);
+  --bg-accent: var(--suna-cereja); /* única faixa de cor: contato */
+
+  /* Texto */
+  --text-primary: var(--suna-espresso);
+  --text-secondary: var(--espresso-600);
+  --text-inverse: var(--suna-linho);
+  --text-inverse-secondary: var(--suna-manteiga);
+  --text-inverse-muted: var(--toffee-300);
+  --text-accent: var(--suna-cereja); /* só em texto grande sobre Manteiga (4.4:1) */
+
+  /* Ações */
+  --action-primary: var(--suna-cereja);
+  --action-primary-hover: var(--cereja-700);
+  --action-primary-text: var(--suna-linho);
+  --action-secondary: var(--suna-espresso);
+  --action-secondary-hover: var(--espresso-900);
+  --action-secondary-text: var(--suna-linho);
+
+  /* Linhas */
+  --line-soft: rgba(68, 45, 29, 0.14);
+  --line: rgba(68, 45, 29, 0.24);
+  --line-strong: var(--suna-espresso);
+  --line-inverse-soft: rgba(249, 238, 217, 0.12);
+  --line-inverse: rgba(249, 238, 217, 0.24);
+
+  /* Foco */
+  --focus-ring: var(--suna-cereja);
+  --focus-ring-inverse: var(--suna-linho);
+
+  /* Tipografia */
   --font-display: 'Unbounded Variable', 'Onest Variable', system-ui, sans-serif;
   --font-text: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --max: 1240px;
-  --gutter: clamp(16px, 4.5vw, 56px);
-  --section-space: clamp(80px, 11vw, 152px);
-  --radius: 26px;
+  --fs-display-xl: clamp(2rem, 1rem + 4.7vw, 5.25rem); /* hero */
+  --fs-display: clamp(1.75rem, 1rem + 3.6vw, 4.5rem); /* contato, manifesto */
+  --fs-h2: clamp(1.7rem, 1rem + 2.6vw, 3.2rem); /* título de seção */
+  --fs-h3: clamp(1.35rem, 2vw, 1.75rem); /* serviço, projeto destaque */
+  --fs-h4: 1.2rem; /* nome em cartão */
+  --fs-lead: clamp(1.06rem, 1.35vw, 1.22rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-caption: 0.8125rem;
+  --fs-eyebrow: 0.75rem; /* mono, maiúsculas, espaçado */
+
+  --lh-tight: 1.02;
+  --lh-heading: 1.08;
+  --lh-body: 1.6;
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.03em;
+  --tracking-eyebrow: 0.16em;
+
+  /* Espaçamento — base 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --section-y: clamp(88px, 11vw, 168px);
+  --section-head-gap: clamp(48px, 6vw, 88px);
+
+  /* Grid e containers */
+  --container: 1280px;
+  --container-narrow: 880px;
+  --gutter: clamp(18px, 4.5vw, 56px);
+  --grid-gap: clamp(16px, 2.4vw, 32px);
+
+  /* Raios */
+  --radius-xs: 6px; /* chips */
+  --radius-sm: 10px;
+  --radius-md: 16px; /* campos */
+  --radius-lg: 24px;
+  --radius-xl: 32px; /* casca externa dos cartões */
+  --radius-pill: 999px;
+  --bezel-pad: 6px; /* espessura da moldura dupla */
+  --radius-inner: calc(var(--radius-xl) - var(--bezel-pad));
+
+  /* Sombras — sempre quentes, baixas e difusas ("a pedra pousada na areia") */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(43, 28, 18, 0.06), 0 10px 24px -18px rgba(43, 28, 18, 0.35);
+  --shadow-2: 0 2px 4px rgba(43, 28, 18, 0.06), 0 28px 48px -30px rgba(43, 28, 18, 0.5);
+  --shadow-3: 0 40px 90px -40px rgba(20, 12, 7, 0.75);
+  --shadow-inset-light: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --shadow-inset-night: inset 0 1px 0 rgba(249, 238, 217, 0.08);
+
+  /* Movimento */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 600ms;
+  --dur-reveal: 900ms;
+
+  /* Camadas */
+  --z-header: 40;
+  --z-menu: 60;
+  --z-dialog: 70;
+  --z-skip: 80;
+
+  /* Breakpoints (referência — use nos media queries):
+     sm 520px · md 768px · lg 1024px · xl 1280px */
+
+  /* Compatibilidade com o jardim de areia (canvas e SVG lêem estes nomes) */
+  --sand: var(--suna-manteiga);
+  --sand-light: var(--suna-linho);
+  --rake: var(--suna-toffee);
+  --stone: var(--suna-espresso);
+  --ember: var(--suna-cereja);
 }

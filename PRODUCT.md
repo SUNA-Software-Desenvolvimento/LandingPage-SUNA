@@ -25,9 +25,10 @@ A complete team (code to infrastructure, plus support after delivery) at a price
 
 ## Capabilities and Constraints
 
-- Contact channels: WhatsApp (98) 98419-4798, Instagram @suna.develop. No e-mail confirmed yet.
+- Contact channels: WhatsApp (98) 98419-4798, Instagram @suna.develop, GitHub SUNA-Software-Desenvolvimento. No e-mail confirmed yet.
 - Language: Brazilian Portuguese, close and direct tone, no technical jargon.
-- Portfolio entries are placeholders for now; the team will fill in real projects later.
+- Portfolio entries and the seven team profiles are clearly marked placeholders; the team will fill in real projects, names, photos and links.
+- v2 (Dec 2026): positioned as a software engineering company (architecture, applications, infrastructure, quality, observability, identity), with a full Design System documented at /#/design-system.
 
 ## Brand Commitments
 
