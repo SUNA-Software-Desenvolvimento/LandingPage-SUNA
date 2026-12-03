@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { DuneEdge } from '../components/DuneEdge';
+import { ArtImage, artwork } from '../components/Art';
 import { Icon } from '../components/Icon';
 import { networkIcon } from '../components/SocialIcon';
 import { formatWhatsapp, site, socials, whatsappLink } from '../config/site';
 import { services } from '../data/content';
 import { submitInquiry, validateInquiry, type InquiryErrors, type ProjectInquiry } from '../services/contact';
-import { Bezel, Button, Eyebrow, Reveal, SelectField, TextArea, TextField } from '../ui';
+import { Button, Eyebrow, Reveal, SelectField, TextArea, TextField } from '../ui';
 
 const empty: ProjectInquiry = { name: '', email: '', phone: '', company: '', type: '', message: '' };
 const projectTypes = [...services.map((s) => s.title.charAt(0).toUpperCase() + s.title.slice(1)), 'Ainda não sei'];
@@ -55,22 +55,22 @@ export function Contact() {
   ];
 
   return (
-    <section className="section band-accent contact" id="contato" aria-labelledby="contact-title">
-      <DuneEdge shape="fall" />
-      <Reveal className="container contact__intro">
-        <Eyebrow index="07" inverse>
-          Contato
-        </Eyebrow>
-        <h2 id="contact-title" className="display contact__title">
-          vamos construir algo que faça a diferença?
-        </h2>
-      </Reveal>
+    <section className="section sheet sheet--night contact" id="contato" aria-labelledby="contact-title">
+      <div className="contact__bg" aria-hidden="true">
+        <ArtImage src={artwork.contact} />
+      </div>
       <div className="container contact__layout">
         <Reveal className="contact__copy">
+          <Eyebrow index="07" inverse>
+            Contato
+          </Eyebrow>
+          <h2 id="contact-title" className="display contact__title">
+            Vamos construir algo que <em>faça a diferença?</em>
+          </h2>
           <p className="lead">
             Tem uma ideia, um desafio tecnológico ou precisa estruturar uma solução completa? Vamos conversar.
           </p>
-          <Button href={whatsappLink()} variant="light" size="lg" icon="whatsapp" trailing="arrow-up-right" external>
+          <Button href={whatsappLink()} variant="primary" size="lg" icon="whatsapp" trailing="arrow-up-right" external>
             Conversar no WhatsApp
           </Button>
           <ul className="contact__channels" aria-label="Canais de contato">
@@ -78,21 +78,20 @@ export function Contact() {
               <li key={c.label}>
                 <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                   <span className="contact__channel-icon" aria-hidden="true">
-                    <Icon name={c.icon} size={20} />
+                    <Icon name={c.icon} size={18} />
                   </span>
                   <span className="contact__channel-text">
-                    <span className="mono-label">{c.label}</span>
+                    <span className="label">{c.label}</span>
                     <span>{c.value}</span>
                   </span>
-                  <Icon name="arrow-up-right" size={18} className="contact__channel-arrow" />
+                  <Icon name="arrow-up-right" size={16} className="contact__channel-arrow" />
                 </a>
               </li>
             ))}
           </ul>
         </Reveal>
 
-        <Reveal delay={120}>
-          <Bezel tone="night" className="inquiry">
+        <Reveal delay={120} className="inquiry">
             <form className="inquiry__form" onSubmit={onSubmit} noValidate aria-labelledby="inquiry-title">
               <div className="inquiry__head">
                 <h3 id="inquiry-title" className="inquiry__title">
@@ -106,7 +105,6 @@ export function Contact() {
               </div>
               <div className="inquiry__row">
                 <TextField
-                  inverse
                   label="Nome"
                   name="name"
                   autoComplete="name"
@@ -116,7 +114,6 @@ export function Contact() {
                   required
                 />
                 <TextField
-                  inverse
                   label="E-mail"
                   name="email"
                   type="email"
@@ -130,7 +127,6 @@ export function Contact() {
               </div>
               <div className="inquiry__row">
                 <TextField
-                  inverse
                   optional
                   label="Telefone"
                   name="phone"
@@ -141,7 +137,6 @@ export function Contact() {
                   onChange={(e) => set('phone')(e.target.value)}
                 />
                 <TextField
-                  inverse
                   optional
                   label="Empresa ou instituição"
                   name="company"
@@ -151,7 +146,6 @@ export function Contact() {
                 />
               </div>
               <SelectField
-                inverse
                 optional
                 label="Tipo de projeto"
                 name="type"
@@ -161,7 +155,6 @@ export function Contact() {
                 onChange={(e) => set('type')(e.target.value)}
               />
               <TextArea
-                inverse
                 label="Sobre o projeto"
                 name="message"
                 rows={5}
@@ -189,7 +182,6 @@ export function Contact() {
                 </p>
               </div>
             </form>
-          </Bezel>
         </Reveal>
       </div>
     </section>

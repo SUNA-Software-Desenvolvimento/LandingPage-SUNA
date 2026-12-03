@@ -11,7 +11,7 @@ export const WHATSAPP_NUMBER: string = import.meta.env.VITE_WHATSAPP_NUMBER || '
 export const site = {
   name: 'SUNA',
   legalName: 'SUNA Software e Desenvolvimento',
-  tagline: 'software que se molda. e permanece.',
+  tagline: 'Software que se molda — e permanece.',
   description:
     'A SUNA projeta, desenvolve e estrutura soluções de software completas: arquitetura, aplicações web e mobile, infraestrutura, qualidade e observabilidade.',
   /** Domínio final do site, sem barra no fim. Usado em SEO quando preenchido. */

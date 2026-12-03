@@ -29,6 +29,7 @@ A complete team (code to infrastructure, plus support after delivery) at a price
 - Language: Brazilian Portuguese, close and direct tone, no technical jargon.
 - Portfolio entries and the seven team profiles are clearly marked placeholders; the team will fill in real projects, names, photos and links.
 - v2 (Dec 2026): positioned as a software engineering company (architecture, applications, infrastructure, quality, observability, identity), with a full Design System documented at /#/design-system.
+- v2 visual redesign (Dec 2026): the sand-garden direction was retired at the team's request. New direction "noite quente, fluxo e precisão": warm dark sheets alternating with Linho, generative fluid art in the official palette, Geist + Instrument Serif italic + Geist Mono.
 
 ## Brand Commitments
 

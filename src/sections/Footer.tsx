@@ -1,4 +1,5 @@
 import { Brand } from '../components/Brand';
+import { Icon } from '../components/Icon';
 import { formatWhatsapp, site, socials, whatsappLink } from '../config/site';
 import { navigation } from '../data/content';
 
@@ -8,10 +9,12 @@ export function Footer() {
       <div className="container site-footer__top">
         <div className="site-footer__brand">
           <Brand variant="full" label={site.legalName} className="site-footer__logo" />
-          <p>{site.tagline}</p>
+          <p className="site-footer__tagline">
+            Software que se molda — <em>e permanece.</em>
+          </p>
         </div>
         <nav aria-label="Rodapé" className="site-footer__col">
-          <h2 className="mono-label">Navegação</h2>
+          <h2 className="label">Navegação</h2>
           <ul>
             {navigation.map((item) => (
               <li key={item.id}>
@@ -21,7 +24,7 @@ export function Footer() {
           </ul>
         </nav>
         <div className="site-footer__col">
-          <h2 className="mono-label">Contato</h2>
+          <h2 className="label">Contato</h2>
           <ul>
             <li>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
@@ -44,18 +47,16 @@ export function Footer() {
               ))}
           </ul>
         </div>
-        <div className="site-footer__col">
-          <h2 className="mono-label">Marca</h2>
-          <ul>
-            <li>
-              <a href="#/design-system">Design System</a>
-            </li>
-          </ul>
-        </div>
       </div>
-      <p className="container site-footer__legal">
-        © {new Date().getFullYear()} {site.legalName}
-      </p>
+      <div className="container site-footer__bottom">
+        <p>
+          © {new Date().getFullYear()} {site.legalName}
+        </p>
+        <a href="#/design-system">Design System</a>
+        <a href="#inicio" className="site-footer__top-link">
+          Voltar ao topo <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
     </footer>
   );
 }

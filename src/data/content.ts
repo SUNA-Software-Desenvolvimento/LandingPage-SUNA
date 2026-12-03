@@ -14,27 +14,28 @@ export const navigation: NavItem[] = [
 ];
 
 export const hero = {
-  title: 'transformamos ideias em soluções digitais completas.',
+  kicker: 'Software e Desenvolvimento',
+  title: { before: 'Transformamos ideias em ', em: 'soluções digitais', after: ' completas.' },
   lead: 'Projetamos, desenvolvemos e estruturamos soluções de software com arquiteturas robustas, tecnologia moderna e engenharia orientada a resultados.',
   primaryCta: 'Conversar sobre um projeto',
   secondaryCta: 'Conhecer nossos projetos',
-  /** Nós do sistema desenhados na duna do topo. Puramente ilustrativos. */
-  nodes: ['interface', 'api', 'dados', 'infra'],
-  rail: ['arquitetura', 'aplicações', 'infraestrutura', 'qualidade', 'observabilidade'],
+  /** Rótulos que orbitam o núcleo do hero: as camadas de um sistema. */
+  orbit: ['interface', 'api', 'dados', 'infra'],
+  strip: ['Arquitetura', 'Aplicações web e mobile', 'Infraestrutura', 'Qualidade', 'Observabilidade'],
 };
 
 export const about = {
   eyebrow: 'Sobre a SUNA',
   statement: {
-    before: 'uma equipe de engenharia que cuida da solução ',
-    highlight: 'inteira',
+    before: 'Uma equipe de engenharia que cuida da solução ',
+    em: 'inteira',
     after: ': da primeira conversa ao sistema rodando, testado e monitorado.',
   },
   paragraphs: [
     'A SUNA é uma empresa de desenvolvimento de software. Trabalhamos com soluções completas: entendemos o problema, desenhamos a arquitetura, construímos as aplicações, testamos, publicamos a infraestrutura e acompanhamos o sistema depois da entrega.',
-    'Cada etapa é feita pela mesma equipe. Quem desenha a arquitetura conversa com quem escreve o código, quem testa e quem mantém o ambiente no ar. É assim que o projeto não se perde entre fornecedores.',
+    'Cada etapa é feita pela mesma equipe. Quem desenha a arquitetura conversa com quem escreve o código, quem testa e quem mantém o ambiente no ar. Assim o projeto não se perde entre fornecedores.',
   ],
-  nameNote: 'suna é areia em japonês. a duna muda com o vento e continua no lugar: é como queremos que o software se comporte.',
+  nameNote: 'Suna é areia em japonês. A duna muda com o vento e continua no lugar — é assim que queremos que o software se comporte.',
   principles: [
     {
       title: 'Arquitetura antes do código',
@@ -49,21 +50,12 @@ export const about = {
       text: 'A equipe que desenvolve também publica, monitora e evolui o sistema.',
     },
   ],
-  /** Camadas do ciclo completo, de baixo (concepção) para cima (manutenção). */
-  layers: [
-    { title: 'concepção', text: 'Problema, objetivos e requisitos.' },
-    { title: 'arquitetura', text: 'Estrutura, dados, integrações e segurança.' },
-    { title: 'implementação', text: 'Aplicações web, mobile e APIs.' },
-    { title: 'testes', text: 'Unitários, integração, ponta a ponta e segurança.' },
-    { title: 'infraestrutura', text: 'Containers, ambientes e implantação.' },
-    { title: 'manutenção', text: 'Monitoramento, correções e evolução.' },
-  ],
 };
 
 export const services: Service[] = [
   {
     id: 'engenharia',
-    title: 'engenharia de software',
+    title: 'Engenharia de software',
     summary: 'Sistemas sob medida, desenhados para crescer sem precisar ser refeitos.',
     icon: 'engineering',
     capabilities: [
@@ -77,7 +69,7 @@ export const services: Service[] = [
   },
   {
     id: 'infraestrutura',
-    title: 'infraestrutura e devops',
+    title: 'Infraestrutura e DevOps',
     summary: 'Ambientes reproduzíveis e implantação automatizada, do servidor ao deploy.',
     icon: 'infra',
     capabilities: [
@@ -91,7 +83,7 @@ export const services: Service[] = [
   },
   {
     id: 'qualidade',
-    title: 'qualidade e segurança',
+    title: 'Qualidade e segurança',
     summary: 'Verificações automáticas em cada mudança, para o sistema não quebrar em silêncio.',
     icon: 'quality',
     capabilities: [
@@ -106,7 +98,7 @@ export const services: Service[] = [
   },
   {
     id: 'observabilidade',
-    title: 'observabilidade',
+    title: 'Observabilidade',
     summary: 'Saber o que acontece no sistema antes que o usuário precise avisar.',
     icon: 'observability',
     capabilities: [
@@ -120,7 +112,7 @@ export const services: Service[] = [
   },
   {
     id: 'identidade',
-    title: 'identidade e controle de acesso',
+    title: 'Identidade e controle de acesso',
     summary: 'Quem entra, o que pode fazer e de onde vem: resolvido em um só lugar.',
     icon: 'identity',
     capabilities: [

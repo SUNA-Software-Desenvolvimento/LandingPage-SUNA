@@ -1,10 +1,10 @@
 import '../styles/design-system.css';
 import type { CSSProperties, ReactNode } from 'react';
 import { Brand } from '../components/Brand';
+import { ArtImage, artwork } from '../components/Art';
 import { MemberCard } from '../components/MemberCard';
-import { ProjectCard } from '../components/ProjectCard';
-import { RakeArt } from '../components/RakeArt';
-import { TechCard } from '../components/TechCard';
+import { ProjectRow } from '../components/ProjectRow';
+import { TechRow } from '../components/TechRow';
 import { projects } from '../data/projects';
 import { team } from '../data/team';
 import { technologies } from '../data/technologies';
@@ -22,50 +22,52 @@ const palette = [
 ];
 
 const support = [
+  { token: '--ink-950', hex: '#140D08', role: 'Noite: hero e faixas escuras' },
+  { token: '--ink-900', hex: '#1E140D', role: 'Superfície na noite' },
+  { token: '--ink-800', hex: '#2B1C12', role: 'Cartão na noite' },
+  { token: '--sand-400', hex: '#BFA486', role: 'Texto secundário na noite' },
+  { token: '--espresso-600', hex: '#6B4A33', role: 'Texto secundário no dia' },
+  { token: '--manteiga-200', hex: '#EFE2C7', role: 'Faixa clara alternativa' },
   { token: '--linho-50', hex: '#FCF7EC', role: 'Superfície elevada' },
-  { token: '--manteiga-300', hex: '#D9BF91', role: 'Areia sombreada' },
-  { token: '--toffee-300', hex: '#D4B48A', role: 'Toffee legível na noite' },
-  { token: '--espresso-600', hex: '#6B4A33', role: 'Texto secundário' },
-  { token: '--espresso-900', hex: '#2B1C12', role: 'Noite profunda' },
-  { token: '--espresso-950', hex: '#1F140D', role: 'Cartão na noite' },
+  { token: '--cereja-400', hex: '#D9675C', role: 'Cereja legível na noite' },
   { token: '--cereja-700', hex: '#8A2F28', role: 'Hover do Cereja' },
 ];
 
 const contrast = [
+  ['Linho sobre ink-950', '16.6:1', 'AAA'],
+  ['sand-400 sobre ink-950', '8.1:1', 'AAA'],
+  ['cereja-400 sobre ink-950', '5.5:1', 'AA'],
   ['Espresso sobre Linho', '11.1:1', 'AAA'],
-  ['Espresso sobre Manteiga', '8.4:1', 'AAA'],
-  ['Espresso 600 sobre Manteiga', '5.2:1', 'AA'],
+  ['espresso-600 sobre Linho', '6.9:1', 'AA'],
   ['Linho sobre Cereja', '5.8:1', 'AA'],
-  ['Linho sobre Espresso 900', '14.3:1', 'AAA'],
-  ['Toffee 300 sobre Espresso 900', '8.4:1', 'AAA'],
-  ['Cereja sobre Manteiga', '4.4:1', 'só texto grande'],
+  ['Cereja sobre Linho', '5.8:1', 'AA'],
+  ['Cereja sobre ink-950', '2.9:1', 'não usar em texto'],
 ];
 
 const typeScale = [
-  { token: '--fs-display-xl', cls: 'display-xl', sample: 'soluções completas', spec: 'Unbounded 500 · clamp(2rem, 1rem + 4.7vw, 5.25rem) · -0.04em' },
-  { token: '--fs-display', cls: 'display', sample: 'vamos construir', spec: 'Unbounded 500 · clamp(1.75rem, 1rem + 3.6vw, 4.5rem)' },
-  { token: '--fs-h2', cls: 'heading-2', sample: 'título de seção', spec: 'Unbounded 500 · clamp(1.7rem, 1rem + 2.6vw, 3.2rem)' },
-  { token: '--fs-h3', cls: 'heading-3', sample: 'título de bloco', spec: 'Unbounded 500 · clamp(1.35rem, 2vw, 1.75rem)' },
-  { token: '--fs-lead', cls: 'lead', sample: 'Texto de abertura de seção, mais largo e calmo.', spec: 'Onest 400 · clamp(1.06rem, 1.35vw, 1.22rem) · 1.6' },
-  { token: '--fs-body', cls: 'body', sample: 'Texto corrido, legível em telas pequenas, até 65 caracteres por linha.', spec: 'Onest 400 · 1.0625rem · 1.6' },
-  { token: '--fs-eyebrow', cls: 'mono-label', sample: 'rótulo técnico', spec: 'JetBrains Mono 500 · 0.75rem · maiúsculas · 0.16em' },
+  { token: '--fs-hero', cls: 'ds-type-hero', sample: <>Ideias em <em>soluções</em></>, spec: 'Geist 500 · clamp(2.75rem, 1rem + 6.4vw, 7.25rem) · -0.055em · 0.94' },
+  { token: '--fs-display', cls: 'display', sample: <>Vamos <em>construir</em></>, spec: 'Geist 500 · clamp(2.25rem, 1rem + 4.2vw, 5rem) · -0.04em' },
+  { token: '--fs-h2', cls: 'heading-2', sample: <>Título de <em>seção</em></>, spec: 'Geist 500 · clamp(2rem, 1rem + 3vw, 3.75rem)' },
+  { token: '--fs-h3', cls: 'heading-3', sample: <>Título de bloco</>, spec: 'Geist 500 · clamp(1.4rem, 1rem + 1.1vw, 2rem)' },
+  { token: '--fs-lead', cls: 'lead', sample: <>Texto de abertura de seção, mais largo e calmo.</>, spec: 'Geist 400 · clamp(1.08rem, 0.95rem + 0.4vw, 1.3rem) · 1.55' },
+  { token: '--fs-body', cls: 'body', sample: <>Texto corrido, legível em telas pequenas, até 62 caracteres por linha.</>, spec: 'Geist 400 · 1.0625rem · 1.6' },
+  { token: '--fs-label', cls: 'label', sample: <>Rótulo técnico</>, spec: 'Geist Mono 500 · 0.75rem · maiúsculas · 0.14em' },
 ];
 
 const spaces = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const spacePx = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
 const radii = [
-  ['--radius-xs', '6px', 'chips'],
-  ['--radius-sm', '10px', 'pequenos'],
-  ['--radius-md', '16px', 'campos'],
-  ['--radius-lg', '24px', 'painéis'],
-  ['--radius-xl', '32px', 'casca dos cartões'],
-  ['--radius-pill', '999px', 'botões'],
+  ['--radius-xs', '8px', 'badges'],
+  ['--radius-sm', '12px', 'campos'],
+  ['--radius-md', '18px', 'fichas, recortes'],
+  ['--radius-lg', '28px', 'imagens, retratos'],
+  ['--radius-xl', '36px', 'cartões grandes'],
+  ['--radius-pill', '999px', 'botões, navegação'],
 ];
 const shadows = [
-  ['--shadow-0', 'Nível 0 — faixas e superfícies planas'],
-  ['--shadow-1', 'Nível 1 — cartão em repouso'],
-  ['--shadow-2', 'Nível 2 — cartão em hover, menus'],
-  ['--shadow-3', 'Nível 3 — modal'],
+  ['--shadow-1', 'Nível 1 — ficha em repouso'],
+  ['--shadow-2', 'Nível 2 — hover, imagens'],
+  ['--shadow-night', 'Nível 3 — painéis e modal'],
 ];
 
 function Block({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
@@ -102,7 +104,7 @@ export function DesignSystem() {
         <a href="#/" className="ds__logo" aria-label="Voltar ao site da SUNA">
           <Brand variant="wordmark" decorative />
         </a>
-        <span className="mono-label">Design System · v1</span>
+        <span className="label">Design System · v2</span>
         <TextLink href="#/">Voltar ao site</TextLink>
       </header>
       <div className="ds__layout">
@@ -119,12 +121,15 @@ export function DesignSystem() {
         </nav>
         <main className="ds__main" id="conteudo">
           <div className="ds__intro">
-            <Eyebrow index="DS">SUNA Design System</Eyebrow>
-            <h1 className="display">o jardim de areia.</h1>
+            <Eyebrow index="v2">SUNA Design System</Eyebrow>
+            <h1 className="display">
+              Noite quente, <em>fluxo</em> e precisão.
+            </h1>
             <p className="lead">
-              O símbolo da SUNA é uma pedra pousada na areia rastelada. O sistema inteiro parte dessa imagem: o chão é areia
-              (Manteiga e Linho), o que se coloca na página é pedra (Espresso e Cereja), e os sulcos contornam o conteúdo em vez
-              de passar por baixo dele. Tokens em <code>src/styles/tokens.css</code>, componentes em <code>src/ui/</code>.
+              Faixas escuras em tons de Espresso alternam com faixas claras de Linho e Manteiga, empilhadas com o topo
+              arredondado. A arte da marca é um fluxo líquido gerado pelo mesmo shader do hero, sempre na paleta oficial.
+              Geist dá a precisão; a Instrument Serif itálica marca a palavra que importa. Tokens em{' '}
+              <code>src/styles/tokens.css</code>, componentes em <code>src/ui/</code>.
             </p>
           </div>
 
@@ -137,12 +142,12 @@ export function DesignSystem() {
             </div>
             <ul className="ds-rules">
               <li>Não redesenhar, distorcer, rotacionar nem aplicar efeitos no símbolo.</li>
-              <li>Fundos claros: logo em Espresso. Fundos escuros: Manteiga ou Linho. Sobre Cereja: Linho.</li>
+              <li>Fundos claros: logo em Espresso. Fundos escuros: Linho ou Manteiga. Sobre Cereja: Linho.</li>
               <li>Área de respiro mínima: a altura do "u" do logotipo em todos os lados.</li>
             </ul>
           </Block>
 
-          <Block id="cores" title="Cores" intro="Cinco cores oficiais, alguns tons de apoio no mesmo matiz e tokens semânticos por função. Uma pedra vermelha por faixa: o Cereja marca uma ação, um destaque, nunca o texto corrido.">
+          <Block id="cores" title="Cores" intro="Cinco cores oficiais, tons de apoio no mesmo matiz quente e tokens semânticos por função (surface, text, accent, action, line). O Cereja é a única cor de ação; na noite, palavras e índices usam o cereja-400.">
             <ul className="ds-swatches">
               {palette.map((c) => (
                 <li key={c.token}>
@@ -165,13 +170,13 @@ export function DesignSystem() {
               ))}
             </ul>
             <table className="ds-table">
-              <caption className="mono-label">Contraste (WCAG 2.1)</caption>
+              <caption className="label">Contraste (WCAG 2.1)</caption>
               <thead><tr><th>Par</th><th>Razão</th><th>Nível</th></tr></thead>
               <tbody>{contrast.map(([a, b, c]) => <tr key={a}><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
             </table>
           </Block>
 
-          <Block id="tipografia" title="Tipografia" intro="Unbounded para títulos (sempre minúsculos, como o logotipo), Onest para leitura, JetBrains Mono para rótulos técnicos, índices e metadados.">
+          <Block id="tipografia" title="Tipografia" intro="Geist em tudo o que se lê, apertada nos títulos. Instrument Serif itálica só na palavra-chave de cada título (<em>). Geist Mono para rótulos, índices e metadados técnicos. Sentence case, nunca tudo em maiúsculas fora dos rótulos.">
             <ul className="ds-type">
               {typeScale.map((t) => (
                 <li key={t.token}>
@@ -182,7 +187,7 @@ export function DesignSystem() {
             </ul>
           </Block>
 
-          <Block id="espaco" title="Espaço e grid" intro="Escala de 4px. Seções respiram com --section-y (88 a 168px). Container de 1280px, margem fluida de 18 a 56px, grid de 12 colunas. Breakpoints: 520, 768, 1024 e 1280px.">
+          <Block id="espaco" title="Espaço e grid" intro="Escala de 4px. Seções respiram com --section-y (96 a 176px). Container de 1320px, margem fluida de 20 a 64px, grid de 12 colunas. Breakpoints: 560, 768, 1024 e 1280px; a navegação colapsa em 1100px.">
             <ul className="ds-space">
               {spaces.map((s, i) => (
                 <li key={s}>
@@ -197,7 +202,7 @@ export function DesignSystem() {
             </div>
           </Block>
 
-          <Block id="forma" title="Raios e elevação" intro="Formas de seixo: botões em pílula, cartões com moldura dupla (casca de 32px, núcleo concêntrico). Sombras quentes, baixas e difusas: a pedra pousa na areia, não flutua.">
+          <Block id="forma" title="Raios e elevação" intro="Pílulas para ações e navegação; raios maiores quanto maior o contêiner. Faixas empilhadas com --radius-sheet no topo. Sombras sempre tingidas de Espresso, luz vinda de cima à esquerda.">
             <ul className="ds-radii">
               {radii.map(([t, v, use]) => (
                 <li key={t}><span style={{ borderRadius: v }} /><code>{t}</code><span>{v} · {use}</span></li>
@@ -210,21 +215,21 @@ export function DesignSystem() {
             </ul>
           </Block>
 
-          <Block id="movimento" title="Movimento" intro="Entradas suaves ao rolar (opacidade e deslocamento), molas curtas nos estados de interação. Só transform e opacity. Com prefers-reduced-motion, tudo aparece já assentado.">
+          <Block id="movimento" title="Movimento" intro="Entradas suaves ao rolar, molas curtas na interação, o núcleo do hero em movimento lento (pausa fora da tela). Só transform e opacity. Com prefers-reduced-motion, tudo aparece parado e o núcleo vira imagem.">
             <table className="ds-table">
               <thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead>
               <tbody>
                 <tr><td><code>--ease-out</code></td><td>cubic-bezier(0.16, 1, 0.3, 1)</td><td>entradas, revelações</td></tr>
                 <tr><td><code>--ease-spring</code></td><td>cubic-bezier(0.32, 0.72, 0, 1)</td><td>hover, menus, botões</td></tr>
-                <tr><td><code>--dur-fast</code></td><td>160ms</td><td>cor, foco</td></tr>
-                <tr><td><code>--dur-base</code></td><td>280ms</td><td>hover, ícones</td></tr>
-                <tr><td><code>--dur-slow</code></td><td>600ms</td><td>painéis, acordeão</td></tr>
-                <tr><td><code>--dur-reveal</code></td><td>900ms</td><td>entrada na rolagem</td></tr>
+                <tr><td><code>--dur-fast</code></td><td>180ms</td><td>cor, foco</td></tr>
+                <tr><td><code>--dur-base</code></td><td>320ms</td><td>hover, ícones</td></tr>
+                <tr><td><code>--dur-slow</code></td><td>700ms</td><td>painéis, acordeão, imagens</td></tr>
+                <tr><td><code>--dur-reveal</code></td><td>1000ms</td><td>entrada na rolagem</td></tr>
               </tbody>
             </table>
           </Block>
 
-          <Block id="botoes" title="Botões" intro="Pílulas sólidas como pedras. O ícone final fica num círculo próprio e se move no hover. Uma ação principal (Cereja) por área.">
+          <Block id="botoes" title="Botões" intro="Pílulas. O ícone final fica num círculo próprio e se move no hover. Uma ação principal (Cereja) por área; as outras são claras ou contornadas.">
             <div className="ds-row ds-row--sand">
               <Button variant="primary" icon="whatsapp" trailing="arrow-up-right">Primário</Button>
               <Button variant="secondary" trailing="arrow">Secundário</Button>
@@ -260,7 +265,7 @@ export function DesignSystem() {
             </div>
           </Block>
 
-          <Block id="badges" title="Badges e chips" intro="Categorias, status e tecnologias. O tom tracejado marca conteúdo provisório.">
+          <Block id="badges" title="Badges e chips" intro="Categorias, status e tecnologias, em cantos de 8px (não pílulas). O tracejado marca conteúdo provisório.">
             <div className="ds-row ds-row--sand">
               <Badge>neutro</Badge>
               <Badge tone="solid">sólido</Badge>
@@ -275,26 +280,26 @@ export function DesignSystem() {
             </div>
           </Block>
 
-          <Block id="cartoes" title="Cartões" intro="Moldura dupla: casca fina com linha e leve tom, núcleo interno com raio concêntrico. Em três tons.">
+          <Block id="cartoes" title="Cartões e arte" intro="Moldura dupla para cartões de destaque. Arte generativa (src/assets/art) para seções e para tudo o que ainda não tem foto real.">
             <div className="ds-cards">
-              <Bezel tone="light" interactive><div className="ds-card-demo"><span className="mono-label">light</span><p>Cartão sobre areia.</p></div></Bezel>
-              <Bezel tone="night" interactive><div className="ds-card-demo"><span className="mono-label">night</span><p>Cartão na faixa noturna.</p></div></Bezel>
-              <Bezel tone="accent"><div className="ds-card-demo"><span className="mono-label">accent</span><p>Cartão sobre Cereja.</p></div></Bezel>
+              <Bezel tone="light" interactive><div className="ds-card-demo"><span className="label">light</span><p>Cartão sobre Linho.</p></div></Bezel>
+              <Bezel tone="night" interactive><div className="ds-card-demo"><span className="label">night</span><p>Cartão na noite.</p></div></Bezel>
+              <Bezel tone="accent"><div className="ds-card-demo"><span className="label">accent</span><p>Cartão sobre Cereja.</p></div></Bezel>
             </div>
             <div className="ds-cards ds-cards--art">
-              <RakeArt seed={0} tone="sand" ember label="RakeArt · sand" />
-              <RakeArt seed={2} tone="toffee" label="RakeArt · toffee" />
-              <RakeArt seed={4} tone="night" label="RakeArt · night" />
+              <ArtImage src={artwork.service(0)} label="art-service-1" />
+              <ArtImage src={artwork.service(3)} label="art-service-4" />
+              <ArtImage src={artwork.project(2)} label="art-project-3" />
             </div>
           </Block>
 
           <Block id="apresentacao" title="Projetos, equipe e stack" intro="Componentes de apresentação ligados aos dados em src/data/. Mudou o dado, muda o site.">
             <div className="ds-showcase ds-showcase--night">
-              <ProjectCard project={projects[1] ?? projects[0]} index={1} onOpen={() => undefined} />
+              <ProjectRow project={projects[0]} index={0} onOpen={() => undefined} />
             </div>
             <div className="ds-showcase ds-showcase--split">
               <MemberCard member={team[0]} index={0} />
-              <TechCard category={technologies[6]} index={6} total={technologies.length} />
+              <TechRow category={technologies[6]} index={6} />
             </div>
           </Block>
         </main>
