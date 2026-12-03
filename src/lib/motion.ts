@@ -4,9 +4,11 @@ export function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Um único IntersectionObserver para todas as entradas na rolagem (elementos com [data-reveal]).
-// Só é ativado se o JavaScript rodar: sem JS, todo o conteúdo já aparece.
+// Um único IntersectionObserver para todas as entradas na rolagem.
+// O estado "revelado" volta por callback e vira estado do React (nunca classe escrita à mão),
+// para que uma nova renderização do elemento não o esconda de novo.
 let observer: IntersectionObserver | null = null;
+const callbacks = new WeakMap<Element, () => void>();
 
 function getObserver() {
   if (observer) return observer;
@@ -14,7 +16,8 @@ function getObserver() {
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-revealed');
+        callbacks.get(entry.target)?.();
+        callbacks.delete(entry.target);
         observer?.unobserve(entry.target);
       }
     },
@@ -23,21 +26,24 @@ function getObserver() {
   return observer;
 }
 
-export function observeReveal(el: Element | null) {
+export function observeReveal(el: Element | null, onReveal: () => void) {
   if (!el) return () => undefined;
   if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-    el.classList.add('is-revealed');
+    onReveal();
     return () => undefined;
   }
-  // Já visível na carga: mostra sem esperar a rolagem.
   const box = el.getBoundingClientRect();
   if (box.top < window.innerHeight * 0.9 && box.bottom > 0) {
-    requestAnimationFrame(() => el.classList.add('is-revealed'));
-    return () => undefined;
+    const raf = requestAnimationFrame(onReveal);
+    return () => cancelAnimationFrame(raf);
   }
   const io = getObserver();
+  callbacks.set(el, onReveal);
   io.observe(el);
-  return () => io.unobserve(el);
+  return () => {
+    callbacks.delete(el);
+    io.unobserve(el);
+  };
 }
 
 /** Id da seção visível no momento, para marcar o link ativo da navegação. */

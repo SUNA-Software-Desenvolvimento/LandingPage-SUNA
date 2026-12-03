@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion } from '../lib/motion';
 import { ArtImage, artwork } from '../components/Art';
 import { Icon } from '../components/Icon';
 import { services } from '../data/content';
@@ -8,6 +9,29 @@ import { ChipList, Reveal, SectionHeader } from '../ui';
 // Cada linha é um botão com aria-expanded (funciona com mouse, teclado e toque).
 export function Services() {
   const [active, setActive] = useState(services[0].id);
+  const anchor = useRef<{ el: HTMLElement; top: number } | null>(null);
+
+  // Ao trocar de frente, a que estava aberta acima fecha e empurraria a página para cima.
+  // Enquanto os painéis animam, a rolagem compensa a diferença: a linha clicada fica parada sob o dedo.
+  useEffect(() => {
+    const a = anchor.current;
+    if (!a) return;
+    anchor.current = null;
+    let raf = 0;
+    const until = performance.now() + (prefersReducedMotion() ? 0 : 800);
+    const hold = () => {
+      const delta = a.el.getBoundingClientRect().top - a.top;
+      if (Math.abs(delta) > 0.5) window.scrollBy(0, delta);
+      if (performance.now() < until) raf = requestAnimationFrame(hold);
+    };
+    hold();
+    return () => cancelAnimationFrame(raf);
+  }, [active]);
+
+  const choose = (id: string, el: HTMLElement) => {
+    anchor.current = { el, top: el.getBoundingClientRect().top };
+    setActive((current) => (current === id ? '' : id));
+  };
   const current = services.find((s) => s.id === active) ?? services[0];
   const currentIndex = services.indexOf(current);
 
@@ -37,7 +61,7 @@ export function Services() {
           <div className="services__stage" aria-hidden="true">
             <div className="services__stage-inner">
               {services.map((s, i) => (
-                <ArtImage key={s.id} src={artwork.service(i)} className={s.id === active ? 'is-active' : ''} />
+                <ArtImage key={s.id} src={artwork.service(i)} className={s === current ? 'is-active' : ''} />
               ))}
               <div className="services__stage-card">
                 <span className="services__stage-icon">
@@ -63,7 +87,7 @@ export function Services() {
                       className="service__trigger"
                       aria-expanded={open}
                       aria-controls={panel}
-                      onClick={() => setActive(s.id)}
+                      onClick={(e) => choose(s.id, e.currentTarget)}
                     >
                       <span className="service__n">{String(i + 1).padStart(2, '0')}</span>
                       <span className="service__title">{s.title}</span>
