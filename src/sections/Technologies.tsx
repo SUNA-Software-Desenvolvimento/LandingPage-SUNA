@@ -1,22 +1,27 @@
-import { TechCard } from '../components/TechCard';
+import { TechRow } from '../components/TechRow';
 import { technologies } from '../data/technologies';
 import { Reveal, SectionHeader } from '../ui';
 
 export function Technologies() {
+  const total = technologies.reduce((n, c) => n + c.items.length, 0);
   return (
-    <section className="section technologies" id="tecnologias" aria-labelledby="tech-title">
+    <section className="section sheet sheet--day tech" id="tecnologias" aria-labelledby="tech-title">
       <div className="container">
         <SectionHeader
           id="tech-title"
           index="03"
           eyebrow="Stack tecnológica"
-          title="ferramentas escolhidas pelo que resolvem."
-          lead="Organizadas por finalidade, com o papel de cada uma no nosso trabalho. A escolha final depende do projeto, não da moda."
+          title={
+            <>
+              Ferramentas escolhidas <em>pelo que resolvem.</em>
+            </>
+          }
+          lead={`${technologies.length} categorias e ${total} itens, organizados por finalidade e com o papel de cada um no nosso trabalho. A escolha final depende do projeto.`}
         />
-        <div className="tech-bento">
+        <div className="tech__list">
           {technologies.map((category, i) => (
-            <Reveal key={category.id} delay={(i % 3) * 70} className={`tech-bento__cell tech-bento__cell--${category.id}`}>
-              <TechCard category={category} index={i} total={technologies.length} />
+            <Reveal key={category.id} delay={(i % 3) * 60}>
+              <TechRow category={category} index={i} />
             </Reveal>
           ))}
         </div>

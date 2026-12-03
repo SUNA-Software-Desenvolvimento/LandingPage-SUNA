@@ -52,36 +52,17 @@ Documentação viva em **`/#/design-system`** (link no rodapé) e regras em `DES
 
 ## Fontes
 
-Instaladas pelo npm, sem depender do Google Fonts no navegador:
+Instaladas pelo npm (sem Google Fonts no navegador):
 
-- **Títulos:** [Unbounded](https://fonts.google.com/specimen/Unbounded), larga e arredondada como o logotipo, sempre em minúsculas.
-- **Texto:** [Onest](https://fonts.google.com/specimen/Onest), neutra e muito legível em telas pequenas.
-- **Rótulos técnicos:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), para índices, metadados e nomes de ferramentas.
+- **Geist** (`@fontsource-variable/geist`): títulos e texto.
+- **Instrument Serif** itálica (`@fontsource/instrument-serif`): só a palavra de destaque de cada título (`<em>`).
+- **Geist Mono** (`@fontsource-variable/geist-mono`): rótulos, índices e metadados.
 
-### Trocar a fonte de texto
+Para trocar, altere `--font-sans`, `--font-serif` e `--font-mono` em `src/styles/tokens.css` e os imports em `src/main.tsx`.
 
-Alternativas gratuitas para uso comercial:
+## Arte da marca
 
-- [Satoshi](https://www.fontshare.com/fonts/satoshi) (Fontshare): geométrica, combina com o "a" de um andar do logotipo.
-- [General Sans](https://www.fontshare.com/fonts/general-sans) (Fontshare): um pouco mais firme, boa para textos longos.
-- [Figtree](https://fonts.google.com/specimen/Figtree) (Google): arredondada e amigável.
-
-Para usar uma fonte baixada:
-
-1. Coloque os arquivos `.woff2` em `src/assets/fonts/`.
-2. Declare a fonte no início de `src/styles/tokens.css`:
-
-   ```css
-   @font-face {
-     font-family: 'Satoshi';
-     src: url('../assets/fonts/Satoshi-Variable.woff2') format('woff2');
-     font-weight: 300 900;
-     font-display: swap;
-   }
-   ```
-
-3. Troque a variável: `--font-text: 'Satoshi', system-ui, sans-serif;`
-4. Se não for mais usar a Onest, remova `import '@fontsource-variable/onest';` de `src/main.tsx` e rode `npm uninstall @fontsource-variable/onest`.
+O planeta do topo é um shader WebGL (`src/lib/artShader.ts`) que roda ao vivo e pausa fora da tela. Sem WebGL, com movimento reduzido ou em economia de dados, aparece a imagem estática equivalente. As outras imagens (`src/assets/art/`) foram geradas pelo mesmo shader; para gerar novas, veja `scripts/art/README.md`.
 
 ## Estrutura
 
@@ -91,9 +72,9 @@ src/
   config/site.ts       WhatsApp, e-mail, redes, SEO, endpoint do formulário
   data/                conteúdo (content, technologies, projects, team) e tipos
   services/contact.ts  validação e envio do formulário
-  lib/motion.ts        entradas na rolagem e seção ativa da navegação
+  lib/                 motion.ts (entradas e seção ativa) e artShader.ts (shader da marca)
   ui/                  primitivos do Design System
-  components/          marca, ícones, jardim de areia, cards de projeto/equipe/stack
+  components/          marca, ícones, núcleo do hero (Orb), arte, projeto/equipe/stack
   sections/            Header, Hero, About, Services, Technologies, Projects, Team, Process, Contact, Footer
   pages/               Home e DesignSystem
   styles/              tokens.css, base.css, ui.css, sections.css, design-system.css

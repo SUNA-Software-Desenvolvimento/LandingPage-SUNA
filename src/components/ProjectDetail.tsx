@@ -1,7 +1,7 @@
 import type { Project } from '../data/types';
 import { Badge, ChipList } from '../ui';
 import { Icon } from './Icon';
-import { RakeArt } from './RakeArt';
+import { ArtImage, artwork } from './Art';
 
 /** Conteúdo completo de um projeto, exibido no modal. */
 export function ProjectDetail({ project, index }: { project: Project; index: number }) {
@@ -36,13 +36,13 @@ export function ProjectDetail({ project, index }: { project: Project; index: num
         ) : (
           <>
             <figure className="is-main">
-              <RakeArt seed={index} width={900} height={520} tone="sand" ember label="imagem principal do projeto" />
+              <ArtImage src={artwork.project(index)} label="imagem principal do projeto" />
             </figure>
             <figure>
-              <RakeArt seed={index + 2} width={440} height={300} tone="toffee" label="imagem adicional" />
+              <ArtImage src={artwork.project(index + 1)} label="imagem adicional" />
             </figure>
             <figure>
-              <RakeArt seed={index + 4} width={440} height={300} tone="sand" label="imagem adicional" />
+              <ArtImage src={artwork.service(index + 2)} label="imagem adicional" />
             </figure>
           </>
         )}

@@ -1,39 +1,51 @@
 import type { TeamMember } from '../data/types';
 import { Badge, ChipList, IconButton } from '../ui';
-import { RakeArt } from './RakeArt';
+import { artwork } from './Art';
 import { networkIcon, networkLabel } from './SocialIcon';
 
-/** Card de integrante: retrato grande (4:5) com tratamento de cor da marca, depois os dados. */
+/** Integrante: retrato grande (4:5) com nome sobre a foto; apresentação, especialidades e links abaixo. */
 export function MemberCard({ member, index }: { member: TeamMember; index: number }) {
   const titleId = `${member.id}-nome`;
   return (
-    <article className="member-card" aria-labelledby={titleId}>
-      <div className="member-card__photo">
-        {member.photo ? (
-          <img src={member.photo.src} alt={member.photo.alt} loading="lazy" decoding="async" />
-        ) : (
-          <RakeArt seed={index} width={320} height={400} tone={index % 2 ? 'toffee' : 'sand'} ember={index === 0} label="foto 4:5" />
-        )}
+    <article className="member" aria-labelledby={titleId}>
+      <div className="member__photo">
+        <img
+          src={member.photo?.src ?? artwork.team(index)}
+          alt={member.photo?.alt ?? ''}
+          loading="lazy"
+          decoding="async"
+          className={member.photo ? '' : 'is-art'}
+        />
+        <div className="member__id">
+          <h3 id={titleId} className="member__name">
+            {member.name}
+          </h3>
+          <p className="member__role">{member.role}</p>
+        </div>
         {member.placeholder && (
-          <span className="member-card__flag">
-            <Badge tone="draft">provisório</Badge>
+          <span className="member__flag">
+            <Badge tone="draft">perfil provisório</Badge>
           </span>
         )}
       </div>
-      <div className="member-card__body">
-        <p className="member-card__role">{member.role}</p>
-        <h3 id={titleId} className="member-card__name">
-          {member.name}
-        </h3>
-        <p className="member-card__bio">{member.bio}</p>
-        <div className="member-card__meta">
-          <p className="mono-label">Especialidades</p>
-          <ChipList items={member.specialties} label="Especialidades" tone="neutral" />
-          <p className="mono-label">Tecnologias</p>
-          <ChipList items={member.technologies} max={5} tone="outline" />
-        </div>
+      <div className="member__body">
+        <p className="member__bio">{member.bio}</p>
+        <dl className="member__meta">
+          <div>
+            <dt>Especialidades</dt>
+            <dd>
+              <ChipList items={member.specialties} label="Especialidades" />
+            </dd>
+          </div>
+          <div>
+            <dt>Tecnologias</dt>
+            <dd>
+              <ChipList items={member.technologies} max={5} tone="outline" />
+            </dd>
+          </div>
+        </dl>
         {(member.links.length > 0 || member.contact) && (
-          <div className="member-card__links">
+          <div className="member__links">
             {member.links.map((l) => (
               <IconButton
                 key={l.url}
@@ -44,7 +56,7 @@ export function MemberCard({ member, index }: { member: TeamMember; index: numbe
               />
             ))}
             {member.contact && (
-              <a className="member-card__contact" href={member.contact}>
+              <a className="member__contact" href={member.contact}>
                 Falar com {member.name.split(' ')[0]}
               </a>
             )}

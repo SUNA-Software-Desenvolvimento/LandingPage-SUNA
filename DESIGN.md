@@ -1,116 +1,126 @@
 ---
 name: SUNA Software e Desenvolvimento
-description: Design System v1 da SUNA — o jardim de areia (karesansui) aplicado a uma empresa de engenharia de software.
-version: 1.0
+description: Design System v2 da SUNA — noite quente, fluxo e precisão.
+version: 2.0
 colors:
-  toffee: "#b78b5a"
-  manteiga: "#e5cfa5"
-  linho: "#f9eed9"
-  espresso: "#442d1d"
-  cereja: "#a23931"
-  linho-50: "#fcf7ec"
-  manteiga-300: "#d9bf91"
-  toffee-300: "#d4b48a"
-  espresso-600: "#6b4a33"
-  espresso-800: "#35231a"
-  espresso-900: "#2b1c12"
-  espresso-950: "#1f140d"
-  cereja-700: "#8a2f28"
+  official:
+    toffee: "#b78b5a"
+    manteiga: "#e5cfa5"
+    linho: "#f9eed9"
+    espresso: "#442d1d"
+    cereja: "#a23931"
+  support:
+    ink-950: "#140d08"
+    ink-900: "#1e140d"
+    ink-800: "#2b1c12"
+    sand-400: "#bfa486"
+    espresso-600: "#6b4a33"
+    manteiga-200: "#efe2c7"
+    linho-50: "#fcf7ec"
+    cereja-400: "#d9675c"
+    cereja-700: "#8a2f28"
 typography:
-  display: "'Unbounded Variable' 500, lowercase, tracking -0.04em"
-  text: "'Onest Variable' 400/500/600"
-  mono: "'JetBrains Mono Variable' 500, rótulos em maiúsculas, tracking 0.16em"
+  sans: "'Geist Variable' — títulos (500, tracking -0.04 a -0.055em) e texto"
+  serif: "'Instrument Serif' itálica — só a palavra-chave de cada título (<em>)"
+  mono: "'Geist Mono Variable' — rótulos, índices, metadados, maiúsculas 0.14em"
   scale:
-    display-xl: "clamp(2rem, 1rem + 4.7vw, 5.25rem)"
-    display: "clamp(1.75rem, 1rem + 3.6vw, 4.5rem)"
-    h2: "clamp(1.7rem, 1rem + 2.6vw, 3.2rem)"
-    h3: "clamp(1.35rem, 2vw, 1.75rem)"
-    h4: "1.2rem"
-    lead: "clamp(1.06rem, 1.35vw, 1.22rem)"
-    body: "1.0625rem"
-    small: "0.9375rem"
-    caption: "0.8125rem"
-    eyebrow: "0.75rem"
-spacing:
-  base: "4px — space-1..10: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128"
-  section-y: "clamp(88px, 11vw, 168px)"
-  container: "1280px + gutter clamp(18px, 4.5vw, 56px)"
-  grid: "12 colunas, gap clamp(16px, 2.4vw, 32px)"
-breakpoints: "520 · 768 · 1024 · 1280 (navegação colapsa em 1120)"
-rounded:
-  xs: "6px"
-  sm: "10px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
-  pill: "999px"
-  bezel: "casca 32px, respiro 6px, núcleo 26px"
+    hero: "clamp(2.75rem, 1rem + 6.4vw, 7.25rem) / 0.94"
+    display: "clamp(2.25rem, 1rem + 4.2vw, 5rem)"
+    h2: "clamp(2rem, 1rem + 3vw, 3.75rem)"
+    h3: "clamp(1.4rem, 1rem + 1.1vw, 2rem)"
+    lead: "clamp(1.08rem, 0.95rem + 0.4vw, 1.3rem)"
+    body: "1.0625rem / 1.6"
+    label: "0.75rem mono"
+spacing: "base 4px (space-1..10: 4–128) · section-y clamp(96px, 11vw, 176px)"
+grid: "container 1320px · gutter clamp(20px, 4.5vw, 64px) · 12 colunas"
+breakpoints: "560 · 768 · 1024 · 1280 (navegação colapsa em 1100)"
+radius: "xs 8 · sm 12 · md 18 · lg 28 · xl 36 · sheet clamp(28px, 4vw, 56px) · pill"
 ---
 
-# Design System: SUNA Software e Desenvolvimento
+# Design System v2: SUNA
 
-Documentação viva: abra o site em `/#/design-system`. Tokens em `src/styles/tokens.css`, primitivos em `src/ui/`, componentes de apresentação em `src/components/`, conteúdo em `src/data/` e `src/config/site.ts`.
+Documentação viva em `/#/design-system`. Tokens em `src/styles/tokens.css`, primitivos em `src/ui/`, componentes em `src/components/`, conteúdo em `src/data/` e `src/config/site.ts`.
 
-## 1. Atmosfera
+## 1. Direção
 
-**Norte criativo: "o jardim de areia".** O símbolo da SUNA é uma pedra pousada em areia rastelada. O site inteiro parte dessa imagem: o chão é areia (Manteiga e Linho), o que se coloca na página é pedra (Espresso e Cereja), e os sulcos contornam o conteúdo em vez de passar por baixo. Uma duna muda com o vento e continua no lugar — é a promessa de um software bem arquitetado.
+**"Noite quente, fluxo e precisão."** Uma empresa de engenharia com marca madura: a base é escura, em tons tirados do Espresso (nunca preto puro), e alterna com faixas claras de Linho e Manteiga. As faixas são **folhas empilhadas**: cada seção sobe sobre a anterior com o topo arredondado (`--radius-sheet`).
 
-Para uma empresa de engenharia, o jardim ganha uma segunda leitura: **pedras são componentes, sulcos são fluxos**. No topo, quatro nós (interface → api → dados → infra) estão pousados na duna e os sulcos se abrem em volta deles, como num diagrama de arquitetura desenhado na areia.
+A imagem da marca é um **fluxo líquido** — dunas e mármore — gerado por um shader próprio (`src/lib/artShader.ts`) e sempre restrito à paleta oficial. No hero ele roda ao vivo numa esfera, o "núcleo", cercada por órbitas com as camadas de um sistema (interface, api, dados, infra). As mesmas regras geram as imagens estáticas de `src/assets/art/` (veja `scripts/art/`), então toda a arte do site tem um tratamento só.
 
-- Densidade 4/10 (respiro generoso, uma ideia por faixa) · Variação 7/10 (assimetria controlada) · Movimento 5/10 (CSS fluido, sem bibliotecas).
-- Ritmo de faixas: areia (hero) → Linho (sobre) → Espresso (serviços) → Manteiga (stack) → noite profunda (portfólio) → Manteiga (equipe) → Linho (processo) → Cereja (contato) → noite profunda (rodapé). Faixas escuras e a de contato entram com uma **crista de duna** (`DuneEdge`).
+O que vem de cada referência:
+- **Moodboard Amber:** cartões suaves com borda de luz, rótulos espaçados e o ponto de acento.
+- **Bilexer:** título que mistura sans e serifa itálica, e topos arqueados das faixas.
+- **Morrow Form:** arte de fluxo como material de imagem, filetes finos e processo numerado.
+- **AgentAI:** noite, um único acento Cereja, navegação em pílula com a seção ativa preenchida e cartão de índice sobre o objeto do hero.
+- **Tetsuo:** colagem de imagens sobrepostas, alternando o lado a cada projeto do portfólio.
+- **Pixel Rise:** objeto central forte com tipografia grande ao lado.
 
-## 2. Cores e papéis
+## 2. Cor
 
-Paleta oficial (inalterável): **Toffee** #B78B5A, **Manteiga** #E5CFA5, **Linho** #F9EED9, **Espresso** #442D1D, **Cereja** #A23931. Tons de apoio no mesmo matiz cobrem texto secundário (`espresso-600`), noites (`espresso-900/950`), Toffee legível no escuro (`toffee-300`) e hover (`cereja-700`).
-
-Componentes usam apenas tokens semânticos: `--bg-canvas`, `--bg-surface`, `--bg-raised`, `--bg-night`, `--bg-night-deep`, `--bg-accent`, `--text-primary`, `--text-secondary`, `--text-inverse*`, `--action-primary/secondary`, `--line*`, `--focus-ring*`.
-
-**Regra da pedra vermelha:** o Cereja aparece uma vez por faixa — uma ação, um destaque, um marcador. Só a faixa de contato é inteira Cereja. Cereja sobre Manteiga (4.4:1) só em texto grande.
-
-Contraste verificado: Espresso/Linho 11.1:1 · Espresso/Manteiga 8.4:1 · Espresso-600/Manteiga 5.2:1 · Linho/Cereja 5.8:1 · Linho/Espresso-900 14.3:1 · Toffee-300/Espresso-900 8.4:1.
+- **Noite:** fundo `ink-950`; superfícies `ink-900` e `ink-800`.
+- **Texto na noite:** Linho, com `sand-400` para o secundário (8:1).
+- **Dia:** Linho e `manteiga-200`, texto Espresso e `espresso-600` (6.9:1).
+- **Cereja:** é a única cor de ação (botões, foco, seção ativa). Na noite, palavras, índices e marcadores usam `cereja-400` (5.5:1), porque o Cereja puro sobre a noite dá só 2.9:1 e não serve para texto.
+- **Serifa itálica:** em Manteiga na noite e em Cereja no dia.
+- **Sombras:** sempre tingidas de Espresso, com luz vinda de cima à esquerda.
+- **Grão:** uma camada fixa de grão (6%) cobre a página inteira.
 
 ## 3. Tipografia
 
-- **Unbounded** (títulos, nomes, números de etapa): sempre minúscula, como o logotipo; tracking negativo; `text-wrap: balance`.
-- **Onest** (leitura): 400 no corpo, 600 em rótulos de campos e botões. Linhas até ~62ch.
-- **JetBrains Mono** (camada técnica): rótulos de seção, índices `01 / 09`, nomes de ferramentas, metadados, chips de tecnologia. Maiúsculas espaçadas só neste papel.
-- Sem serifas, sem itálico, sem texto em gradiente.
+Geist em tudo o que se lê. Títulos em peso 500, com espaçamento negativo e `text-wrap: balance`. Cada título tem no máximo uma expressão em **Instrument Serif itálica**, a palavra que importa. Geist Mono fica para rótulos, índices (`01`, `01 / 07`) e papéis das ferramentas. Sentence case sempre; maiúsculas só nos rótulos mono.
 
 ## 4. Componentes
 
-- **Botão** (`ui/Button`): pílula sólida, 44/52/58px. Variantes `primary` (Cereja), `secondary` (Espresso), `light` (Linho sobre Cereja), `ghost`, `ghost-inverse`. Ícone final num círculo próprio ("botão dentro do botão") que se desloca no hover; `:active` reduz a 0.98.
-- **TextLink**, **IconButton** (círculo 44–48px, rótulo obrigatório).
-- **Badge / ChipList / Eyebrow** (`ui/Badge`): tons `neutral`, `solid`, `accent`, `outline`, `inverse` e `draft` (tracejado Cereja = conteúdo provisório). Eyebrow = índice + rótulo mono + traço de acento.
-- **Campos** (`ui/Field`): rótulo acima, ajuda ou erro abaixo (`role="alert"`, `aria-describedby`), foco em anel. Versões claras e `inverse`.
-- **Bezel** (`ui/Bezel`): moldura dupla — casca fina com linha e leve tom, núcleo com raio concêntrico. Tons `light`, `night`, `accent`.
-- **SectionHeader**: eyebrow + h2 (esquerda) e lead (direita), colapsa em 860px.
-- **Dialog**: sobre `<dialog>` nativo (foco preso, Esc, retorno de foco, clique fora fecha).
-- **Reveal**: entrada por IntersectionObserver único; sem JS ou com movimento reduzido, tudo aparece.
-- **Apresentação**: `ProjectCard` (+ variante destaque com recorte em camadas), `ProjectDetail` (modal com ficha técnica), `MemberCard` (retrato 4:5 com tratamento sépia que revela a cor no hover), `TechCard` (ficha por finalidade), `RakeArt` (arte provisória de areia rastelada no lugar de imagens que ainda não existem).
+- **Button:** pílula com ícone final num círculo próprio. Variantes `primary` (Cereja), `secondary`, `light`, `ghost` e `ghost-inverse`; tamanhos 44, 52 e 58px.
+- **TextLink** e **IconButton** (o IconButton exige rótulo).
+- **Badge:** cantos de 8px; o tom `draft`, tracejado, marca conteúdo provisório.
+- **ChipList** e **Eyebrow** (pílula com ponto Cereja e índice).
+- **Campos:** rótulo acima e erro abaixo, com `aria-describedby` e `role=alert`.
+- **Bezel:** moldura dupla para cartões de destaque.
+- **SectionHeader:** layout 7/5.
+- **Dialog:** `<dialog>` nativo, com a variante `--sheet` (painel lateral).
+- **Reveal:** controla as entradas ao rolar a página.
+- **Orb:** shader ao vivo, com imagem estática, pausa fora da tela e respeito a `prefers-reduced-motion` e economia de dados.
+- **Art / ArtImage:** imagens da marca e espaços provisórios.
+- **ProjectRow:** colagem em camadas mais a ficha do projeto, alternando o lado a cada linha.
+- **ProjectDetail:** painel lateral com galeria e ficha técnica.
+- **MemberCard:** retrato 4:5 com o nome sobre a foto e tratamento sépia que revela a cor no hover.
+- **TechRow:** cada ferramenta é uma ficha tipográfica com o papel dela; não há logos não oficiais.
 
-## 5. Layout
+## 5. Layout por seção
 
-Container de 1280px, grid de 12 colunas. Composições por seção:
-- Hero: título grande no topo à esquerda, apoio abaixo, pedra da marca no pico da duna à direita, trilho vertical mono na borda.
-- Sobre: manifesto em largura total; abaixo, texto 5/12 e diagrama de camadas 7/12 (lâminas deslocadas, a mais alta em Espresso).
-- Serviços: índice em linhas (acordeão acessível), nunca três cartões iguais.
-- Stack: bento assimétrico 7/5 · 4/4/4 · 5/7 · 6/6; a primeira categoria é a pedra escura.
-- Portfólio: filtro por categoria, destaque 7/5, grade de duas colunas em diagonal.
-- Equipe: quatro colunas escalonadas; trilho com encaixe no celular.
-- Processo: 3 × 2 com setas entre etapas; cada etapa termina numa "entrega".
-- Contato: título em largura total; canais à esquerda, formulário em moldura noturna à direita.
+| Seção | Faixa | Composição |
+| --- | --- | --- |
+| Hero | noite | Título grande à esquerda, núcleo com órbitas à direita, cartão "o que entregamos" sobre ele, faixa mono no pé |
+| Sobre | dia | Manifesto 8/12 com arte vertical 4/12; texto e princípios numerados em i, ii, iii |
+| Serviços | noite | Palco fixo com a arte e as ferramentas da frente ativa; lista em acordeão à direita |
+| Stack | dia | Linhas por finalidade: número em serifa, título com finalidade, fichas de ferramenta |
+| Portfólio | noite | Filtro; colagens alternadas; detalhes em painel lateral (`#projeto/slug`) |
+| Equipe | dia alternativo | Trilho horizontal de retratos com contador e setas |
+| Processo | dia | Número gigante fixo à esquerda; etapas passando à direita, cada uma com a sua entrega |
+| Contato | noite + arte | Título enorme, WhatsApp e canais à esquerda; formulário em cartão claro à direita |
 
-Tudo colapsa para uma coluna abaixo de ~768px, sem rolagem horizontal; alvos de toque ≥ 44px.
+Abaixo de ~900px tudo vira uma coluna: o núcleo vai para cima do título, o palco de serviços e o número fixo do processo somem, e a equipe continua em trilho. Não há rolagem horizontal e os alvos de toque têm 44px ou mais.
 
-## 6. Profundidade e movimento
+## 6. Movimento
 
-Sombras sempre quentes, baixas e difusas (`--shadow-1..3`): a pedra pousa, não flutua. Blur só no cabeçalho fixo. Transições com `--ease-out` (entradas) e `--ease-spring` (interação), apenas `transform`/`opacity` (exceção: altura do acordeão via `grid-template-rows`). `prefers-reduced-motion` desliga entradas, deriva da areia e animações.
+- Entradas de 1000ms com `--ease-out` e atrasos escalonados.
+- Molas de 320–700ms com `--ease-spring` na interação.
+- O núcleo gira devagar e reage ao ponteiro; os rótulos de órbita flutuam.
+- O número do processo troca conforme a rolagem.
+- Só se animam `transform` e `opacity`. A exceção é a altura do acordeão, feita com `grid-template-rows`.
+- Com movimento reduzido, nada anima e o núcleo vira imagem.
 
 ## 7. Marca
 
-Logos são PNG transparentes usados como máscara (`Brand`), então a cor vem do CSS e a proporção nunca muda. Fundo claro → Espresso; escuro → Manteiga/Linho; Cereja → Linho. Os PNG atuais têm ~400px: para usos grandes (assinatura gigante, impressão, telas 2x acima de ~220px) é preciso a versão vetorial (SVG) oficial.
+Os logos são PNG usados como máscara (`Brand`), então a proporção nunca muda. Em fundo escuro ficam em Linho ou Manteiga; em fundo claro, Espresso. O logo do cabeçalho troca de cor sozinho sobre as faixas claras. Os PNG têm cerca de 400px: para usos grandes ou impressão, é preciso o SVG oficial.
 
 ## 8. Não fazer
 
-Gradientes decorativos, glassmorphism fora do cabeçalho, glow, roxo/azul "de IA", serifas, itálico, preto puro, três cartões iguais em linha, números ou depoimentos inventados, logos de tecnologia não oficiais, emojis, "Scroll to explore", linguagem de agência ("eleve", "revolucione").
+- Preto puro, cinza frio, roxo ou azul.
+- Mais de um acento, ou glow.
+- Glassmorphism fora da navegação fixa.
+- Mais de uma palavra serifada por título.
+- Três cartões iguais em linha.
+- Números, clientes ou depoimentos inventados.
+- Logos de tecnologia não oficiais, emojis, frases de agência.

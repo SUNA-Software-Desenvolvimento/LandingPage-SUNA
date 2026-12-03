@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type BadgeTone = 'neutral' | 'solid' | 'accent' | 'outline' | 'inverse' | 'draft';
+export type BadgeTone = 'neutral' | 'solid' | 'accent' | 'outline' | 'inverse' | 'night' | 'draft';
 
 /** Etiqueta curta: categoria, status, tecnologia. `draft` marca conteúdo provisório. */
 export function Badge({ children, tone = 'neutral', mono }: { children: ReactNode; tone?: BadgeTone; mono?: boolean }) {
@@ -45,6 +45,7 @@ export function ChipList({
 export function Eyebrow({ children, index, inverse }: { children: ReactNode; index?: string; inverse?: boolean }) {
   return (
     <p className={`eyebrow${inverse ? ' eyebrow--inverse' : ''}`}>
+      <span className="eyebrow__dot" aria-hidden="true" />
       {index && <span className="eyebrow__index">{index}</span>}
       <span>{children}</span>
     </p>

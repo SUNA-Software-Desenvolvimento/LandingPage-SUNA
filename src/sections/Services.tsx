@@ -1,69 +1,95 @@
-import { useState } from 'react';
-import { DuneEdge } from '../components/DuneEdge';
+import { useEffect, useState } from 'react';
+import { ArtImage, artwork } from '../components/Art';
 import { Icon } from '../components/Icon';
 import { services } from '../data/content';
 import { ChipList, Reveal, SectionHeader } from '../ui';
 
-// Índice de serviços em linhas: uma frente aberta por vez. Funciona como acordeão acessível
-// (botões com aria-expanded), no mouse, no teclado e no toque.
+// Lista de frentes à direita; à esquerda, um "palco" fixo mostra a arte e as ferramentas da frente ativa.
+// Cada linha é um botão com aria-expanded (funciona com mouse, teclado e toque).
 export function Services() {
-  const [open, setOpen] = useState(services[0].id);
+  const [active, setActive] = useState(services[0].id);
+  const current = services.find((s) => s.id === active) ?? services[0];
+  const currentIndex = services.indexOf(current);
+
+  useEffect(() => {
+    const onPick = (e: Event) => setActive((e as CustomEvent<string>).detail);
+    window.addEventListener('suna:service', onPick);
+    return () => window.removeEventListener('suna:service', onPick);
+  }, []);
+
   return (
-    <section className="section band-night services" id="servicos" aria-labelledby="services-title">
-      <DuneEdge shape="rise" />
+    <section className="section sheet sheet--night services" id="servicos" aria-labelledby="services-title">
       <div className="container">
         <SectionHeader
           id="services-title"
           index="02"
           eyebrow="Serviços e especialidades"
-          title="cinco frentes, uma mesma engenharia."
-          lead="Do desenho da arquitetura ao monitoramento em produção. Cada frente conversa com as outras porque a equipe é a mesma."
+          title={
+            <>
+              Cinco frentes, <em>uma</em> mesma engenharia.
+            </>
+          }
+          lead="Do desenho da arquitetura ao monitoramento em produção. As frentes conversam entre si porque a equipe é a mesma."
           inverse
         />
-        <ol className="service-index">
-          {services.map((service, i) => {
-            const isOpen = open === service.id;
-            const panelId = `servico-${service.id}`;
-            return (
-              <Reveal as="li" key={service.id} delay={i * 60} className={`service-row${isOpen ? ' is-open' : ''}`}>
-                <h3 className="service-row__heading">
-                  <button
-                    type="button"
-                    className="service-row__trigger"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpen(isOpen ? '' : service.id)}
-                  >
-                    <span className="service-row__index">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="service-row__title">{service.title}</span>
-                    <span className="service-row__summary">{service.summary}</span>
-                    <span className="service-row__toggle" aria-hidden="true">
-                      <Icon name="plus" size={20} />
-                    </span>
-                  </button>
-                </h3>
-                <div className="service-row__panel" id={panelId} role="region" aria-label={service.title}>
-                  <div className="service-row__panel-inner">
-                    <div className="service-row__content">
-                      <span className="service-row__icon" aria-hidden="true">
-                        <Icon name={service.icon} size={28} />
+
+        <div className="services__layout">
+          <div className="services__stage" aria-hidden="true">
+            <div className="services__stage-inner">
+              {services.map((s, i) => (
+                <ArtImage key={s.id} src={artwork.service(i)} className={s.id === active ? 'is-active' : ''} />
+              ))}
+              <div className="services__stage-card">
+                <span className="services__stage-icon">
+                  <Icon name={current.icon} size={22} />
+                </span>
+                <div>
+                  <p className="label">Ferramentas · {String(currentIndex + 1).padStart(2, '0')}</p>
+                  <ChipList items={current.tools} tone="night" label={`Ferramentas de ${current.title}`} />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol className="services__list">
+            {services.map((s, i) => {
+              const open = s.id === active;
+              const panel = `servico-${s.id}`;
+              return (
+                <Reveal as="li" key={s.id} delay={i * 60} className={`service${open ? ' is-open' : ''}`}>
+                  <h3 className="service__heading">
+                    <button
+                      type="button"
+                      className="service__trigger"
+                      aria-expanded={open}
+                      aria-controls={panel}
+                      onClick={() => setActive(s.id)}
+                    >
+                      <span className="service__n">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="service__title">{s.title}</span>
+                      <span className="service__plus" aria-hidden="true">
+                        <Icon name="plus" size={18} />
                       </span>
-                      <ul className="service-row__caps">
-                        {service.capabilities.map((c) => (
+                    </button>
+                  </h3>
+                  <div className="service__panel" id={panel} role="region" aria-label={s.title}>
+                    <div className="service__panel-inner">
+                      <p className="service__summary">{s.summary}</p>
+                      <ul className="service__caps">
+                        {s.capabilities.map((c) => (
                           <li key={c}>{c}</li>
                         ))}
                       </ul>
-                      <div className="service-row__tools">
-                        <p className="mono-label">Ferramentas</p>
-                        <ChipList items={service.tools} tone="inverse" label={`Ferramentas de ${service.title}`} />
+                      <div className="service__tools-mobile">
+                        <ChipList items={s.tools} tone="night" label={`Ferramentas de ${s.title}`} />
                       </div>
                     </div>
                   </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </ol>
+                </Reveal>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   );
