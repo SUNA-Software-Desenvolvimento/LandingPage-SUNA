@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from 'react';
 import { observeReveal } from '../lib/motion';
 
 /** Entrada suave ao rolar (opacidade + deslocamento). Respeita prefers-reduced-motion. */
@@ -16,9 +16,17 @@ export function Reveal({
   [key: string]: unknown;
 }) {
   const ref = useRef<HTMLElement>(null);
-  useEffect(() => observeReveal(ref.current), []);
+  const [shown, setShown] = useState(false);
+  useEffect(() => observeReveal(ref.current, () => setShown(true)), []);
+  const { style, ...other } = rest as { style?: CSSProperties };
   return (
-    <Tag ref={ref} data-reveal="" className={className} style={{ '--reveal-delay': `${delay}ms` } as CSSProperties} {...rest}>
+    <Tag
+      ref={ref}
+      data-reveal=""
+      className={`${className}${shown ? ' is-revealed' : ''}`}
+      style={{ ...style, '--reveal-delay': `${delay}ms` } as CSSProperties}
+      {...other}
+    >
       {children}
     </Tag>
   );
