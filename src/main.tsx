@@ -2,9 +2,14 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/unbounded';
 import '@fontsource-variable/onest';
+import '@fontsource-variable/jetbrains-mono';
 import './styles/tokens.css';
-import './styles/global.css';
+import './styles/base.css';
+import './styles/ui.css';
+import './styles/sections.css';
 import App from './App';
+
+document.documentElement.classList.add('js');
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

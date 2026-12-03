@@ -23,18 +23,32 @@ npm run preview  # testa a versão de produção
 
 | O que | Onde |
 | --- | --- |
-| Textos, serviços, etapas, WhatsApp e Instagram | `src/content.ts` |
-| Projetos do portfólio | lista `projects` em `src/content.ts` |
-| Cores e fontes | `src/styles/tokens.css` |
+| **Número do WhatsApp** (uma única variável) | `WHATSAPP_NUMBER` em `src/config/site.ts` ou `VITE_WHATSAPP_NUMBER` na Vercel |
+| E-mail, redes sociais, domínio, endpoint do formulário | `src/config/site.ts` |
+| Navegação, hero, sobre, serviços e processo | `src/data/content.ts` |
+| Stack tecnológica | `src/data/technologies.ts` |
+| Projetos do portfólio | `src/data/projects.ts` |
+| Equipe | `src/data/team.ts` |
+| Cores, fontes, espaçamentos, raios, sombras | `src/styles/tokens.css` |
 | Logos | `src/assets/brand/` |
+
+O formato de cada item está em `src/data/types.ts`. Os dados ficam separados da interface: para usar um CMS ou API no futuro, basta devolver objetos nesse formato.
 
 ### Portfólio
 
-Os cinco projetos atuais são **exemplos** (aparecem com a etiqueta "exemplo" e textos entre colchetes). Para cada projeto real, troque `name`, `challenge`, `result` e `stack` e mude `placeholder` para `false`. Para mostrar uma captura de tela, coloque o arquivo em `src/assets/projetos/`, importe em `content.ts` (`import sistemaEscola from './assets/projetos/sistema-escola.png'`) e passe em `image`, com `imageAlt` descrevendo a tela. Sem imagem, o card mostra um espaço de areia rastelada. Quando nenhum projeto for exemplo, o texto da seção muda sozinho.
+Os três projetos atuais são **modelos provisórios** (`placeholder: true`, aparecem marcados como "conteúdo provisório"). Para cada projeto real, siga as instruções no topo de `src/data/projects.ts`: troque os textos, coloque as imagens em `src/assets/projetos/<slug>/`, importe e mude `placeholder` para `false`. Em `results`, só resultados documentados. Cada projeto abre num modal e tem endereço próprio (`/#projeto/<slug>`). As categorias do filtro são criadas a partir dos projetos.
 
-### Logos
+### Equipe
 
-As logos são usadas como máscara, então a cor vem do CSS (`color`). Se trocar um arquivo, mantenha o PNG com fundo transparente.
+Os sete perfis são **provisórios**. Instruções no topo de `src/data/team.ts`: foto vertical 4:5 (mín. 800 × 1000 px), cargo, apresentação, especialidades, tecnologias e links. Para adicionar ou remover alguém, acrescente ou apague um item.
+
+### Formulário de contato
+
+Sem backend, o formulário valida os campos e abre a mensagem pronta no WhatsApp. Para receber por um servidor, CMS ou serviço de formulários, defina `VITE_CONTACT_ENDPOINT` (recebe um POST JSON). A lógica fica em `src/services/contact.ts`.
+
+### Design System
+
+Documentação viva em **`/#/design-system`** (link no rodapé) e regras em `DESIGN.md`. Primitivos reutilizáveis em `src/ui/` (Button, Badge, Field, Bezel, SectionHeader, Dialog, Reveal).
 
 ## Fontes
 
@@ -42,6 +56,7 @@ Instaladas pelo npm, sem depender do Google Fonts no navegador:
 
 - **Títulos:** [Unbounded](https://fonts.google.com/specimen/Unbounded), larga e arredondada como o logotipo, sempre em minúsculas.
 - **Texto:** [Onest](https://fonts.google.com/specimen/Onest), neutra e muito legível em telas pequenas.
+- **Rótulos técnicos:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), para índices, metadados e nomes de ferramentas.
 
 ### Trocar a fonte de texto
 
@@ -72,9 +87,14 @@ Para usar uma fonte baixada:
 
 ```
 src/
-  App.tsx              ordem das seções
-  content.ts           todo o conteúdo editável
-  sections/            uma seção por arquivo (Header, Hero, Problem, Services, Projects, Team, Process, Contact, Footer)
-  components/          SandGarden (areia animada do topo), Rake, Brand, Icon, garden.ts
-  styles/              tokens.css (cores e fontes) e global.css
+  App.tsx              rota: site ou /#/design-system
+  config/site.ts       WhatsApp, e-mail, redes, SEO, endpoint do formulário
+  data/                conteúdo (content, technologies, projects, team) e tipos
+  services/contact.ts  validação e envio do formulário
+  lib/motion.ts        entradas na rolagem e seção ativa da navegação
+  ui/                  primitivos do Design System
+  components/          marca, ícones, jardim de areia, cards de projeto/equipe/stack
+  sections/            Header, Hero, About, Services, Technologies, Projects, Team, Process, Contact, Footer
+  pages/               Home e DesignSystem
+  styles/              tokens.css, base.css, ui.css, sections.css, design-system.css
 ```

@@ -1,37 +1,61 @@
 import { Brand } from '../components/Brand';
-import { contact, nav, whatsappLink } from '../content';
+import { formatWhatsapp, site, socials, whatsappLink } from '../config/site';
+import { navigation } from '../data/content';
 
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="shell footer-layout">
-        <div className="footer-brand">
-          <Brand variant="full" label="SUNA Software e Desenvolvimento" />
-          <p>software que se molda. e permanece.</p>
+      <div className="container site-footer__top">
+        <div className="site-footer__brand">
+          <Brand variant="full" label={site.legalName} className="site-footer__logo" />
+          <p>{site.tagline}</p>
         </div>
-        <nav aria-label="Rodapé">
-          <h2>Navegação</h2>
+        <nav aria-label="Rodapé" className="site-footer__col">
+          <h2 className="mono-label">Navegação</h2>
           <ul>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
+            {navigation.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`}>{item.label}</a>
               </li>
             ))}
           </ul>
         </nav>
-        <div>
-          <h2>Contato</h2>
+        <div className="site-footer__col">
+          <h2 className="mono-label">Contato</h2>
           <ul>
             <li>
-              <a href={whatsappLink('Olá, SUNA!')}>WhatsApp {contact.whatsappDisplay}</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                WhatsApp {formatWhatsapp()}
+              </a>
             </li>
+            {site.email && (
+              <li>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </li>
+            )}
+            {socials
+              .filter((s) => s.url)
+              .map((s) => (
+                <li key={s.network}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+        <div className="site-footer__col">
+          <h2 className="mono-label">Marca</h2>
+          <ul>
             <li>
-              <a href={contact.instagramUrl}>Instagram {contact.instagramHandle}</a>
+              <a href="#/design-system">Design System</a>
             </li>
           </ul>
         </div>
       </div>
-      <p className="shell footer-legal">© {new Date().getFullYear()} SUNA Software e Desenvolvimento</p>
+      <p className="container site-footer__legal">
+        © {new Date().getFullYear()} {site.legalName}
+      </p>
     </footer>
   );
 }

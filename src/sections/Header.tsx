@@ -1,11 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Brand } from '../components/Brand';
 import { Icon } from '../components/Icon';
-import { defaultMessage, nav, whatsappLink } from '../content';
+import { formatWhatsapp, socials, whatsappLink } from '../config/site';
+import { navigation } from '../data/content';
+import { useActiveSection } from '../lib/motion';
+import { Button } from '../ui';
+
+const ids = navigation.map((n) => n.id);
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection(ids);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -15,58 +23,106 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.toggle('is-locked', open);
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
+    firstLinkRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    const onResize = () => window.innerWidth > 1120 && setOpen(false);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
   }, [open]);
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
-      <div className="shell header-bar">
-        <a className="header-logo" href="#inicio" aria-label="SUNA, voltar ao início">
+      <div className="site-header__bar">
+        <a className="site-header__logo" href="#inicio" aria-label="SUNA Software e Desenvolvimento, voltar ao início">
           <Brand variant="wordmark" decorative />
         </a>
-        <nav className="header-nav" aria-label="Principal">
+
+        <nav className="site-nav" aria-label="Principal">
           <ul>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
+            {navigation.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} aria-current={active === item.id ? 'true' : undefined}>
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>
         </nav>
-        <a className="button button-stone header-cta" href={whatsappLink(defaultMessage)}>
-          <Icon name="whatsapp" size={20} />
-          <span>Conversar</span>
-        </a>
+
+        <Button
+          className="site-header__cta"
+          href={whatsappLink()}
+          external
+          variant="secondary"
+          size="sm"
+          icon="whatsapp"
+        >
+          Conversar sobre um projeto
+        </Button>
+
         <button
+          ref={toggleRef}
           className="menu-toggle"
           type="button"
           aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((value) => !value)}
+          aria-controls="menu-movel"
+          onClick={() => setOpen((v) => !v)}
         >
-          <Icon name={open ? 'close' : 'menu'} />
+          <span className="menu-toggle__lines" aria-hidden="true">
+            <span />
+            <span />
+          </span>
           <span className="visually-hidden">{open ? 'Fechar menu' : 'Abrir menu'}</span>
         </button>
       </div>
-      <div className="mobile-menu" id="mobile-menu" hidden={!open}>
-        <ul className="shell">
-          {nav.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} onClick={() => setOpen(false)}>
-                {item.label}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a className="button button-stone" href={whatsappLink(defaultMessage)}>
-              <Icon name="whatsapp" size={20} />
-              Conversar no WhatsApp
-            </a>
-          </li>
-        </ul>
+
+      <div className="mobile-menu" id="menu-movel" hidden={!open}>
+        <nav aria-label="Menu" className="mobile-menu__inner">
+          <ol>
+            {navigation.map((item, i) => (
+              <li key={item.id} style={{ '--i': i } as CSSProperties}>
+                <a
+                  ref={i === 0 ? firstLinkRef : undefined}
+                  href={`#${item.id}`}
+                  aria-current={active === item.id ? 'true' : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="mobile-menu__index" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div className="mobile-menu__foot" style={{ '--i': navigation.length } as CSSProperties}>
+            <Button href={whatsappLink()} variant="primary" icon="whatsapp" external block>
+              WhatsApp {formatWhatsapp()}
+            </Button>
+            <ul className="mobile-menu__socials">
+              {socials
+                .filter((s) => s.url)
+                .map((s) => (
+                  <li key={s.network}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">
+                      {s.label}
+                      <Icon name="arrow-up-right" size={16} />
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </nav>
       </div>
     </header>
   );

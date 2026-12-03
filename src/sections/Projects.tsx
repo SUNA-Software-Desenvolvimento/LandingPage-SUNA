@@ -1,118 +1,107 @@
-import { useMemo, useRef } from 'react';
-import { Icon } from '../components/Icon';
-import { rakedPaths } from '../components/garden';
-import { projects } from '../content';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { DuneEdge } from '../components/DuneEdge';
+import { ProjectCard } from '../components/ProjectCard';
+import { ProjectDetail } from '../components/ProjectDetail';
+import { RakeArt } from '../components/RakeArt';
+import { projects } from '../data/projects';
+import { Dialog, Reveal, SectionHeader } from '../ui';
 
-const PW = 380;
-const PH = 220;
-// Posição da pedra em cada card, para que os espaços de imagem não fiquem idênticos.
-const SPOTS = [
-  { cx: 250, cy: 96, rx: 44, ry: 32, rot: -8 },
-  { cx: 120, cy: 120, rx: 38, ry: 28, rot: 10 },
-  { cx: 290, cy: 140, rx: 34, ry: 26, rot: -14 },
-  { cx: 170, cy: 82, rx: 46, ry: 33, rot: 6 },
-  { cx: 230, cy: 128, rx: 40, ry: 30, rot: -4 },
-];
-
-// Espaço reservado para a imagem do projeto: areia rastelada com uma pedra.
-function ImageSlot({ index }: { index: number }) {
-  const spot = SPOTS[index % SPOTS.length];
-  const paths = useMemo(
-    () => rakedPaths(PW, PH, [{ cx: spot.cx, cy: spot.cy, rx: spot.rx + 6, ry: spot.ry + 6, reach: 2.3 }], 11, 5),
-    [spot],
-  );
-  return (
-    <svg className="slot-art" viewBox={`0 0 ${PW} ${PH}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      {paths.map((d, i) => (
-        <g key={i}>
-          <path d={d} className="rake-groove" />
-          <path d={d} className="rake-crest" transform="translate(0 1.6)" />
-        </g>
-      ))}
-      <ellipse
-        cx={spot.cx}
-        cy={spot.cy}
-        rx={spot.rx}
-        ry={spot.ry}
-        transform={`rotate(${spot.rot} ${spot.cx} ${spot.cy})`}
-        className={index % 3 === 1 ? 'stone stone-ember' : 'stone'}
-      />
-    </svg>
-  );
-}
+const ALL = 'Todos';
+const HASH = '#projeto/';
 
 export function Projects() {
-  const railRef = useRef<HTMLUListElement>(null);
-  const hasExamples = projects.some((project) => project.placeholder);
+  const [filter, setFilter] = useState(ALL);
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+  const hasDrafts = projects.some((p) => p.placeholder);
+  const categories = useMemo(() => [ALL, ...Array.from(new Set(projects.map((p) => p.category)))], []);
+  const visible = filter === ALL ? projects : projects.filter((p) => p.category === filter);
+  const featured = visible.find((p) => p.featured) ?? (visible.length > 2 ? visible[0] : undefined);
+  const rest = visible.filter((p) => p !== featured);
+  const current = projects.find((p) => p.slug === openSlug);
 
-  const move = (direction: 1 | -1) => {
-    const rail = railRef.current;
-    const card = rail?.querySelector('li');
-    if (!rail || !card) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    rail.scrollBy({ left: direction * (card.getBoundingClientRect().width + 24), behavior: reduce ? 'auto' : 'smooth' });
+  // Abre direto pelo endereço (#projeto/slug), para compartilhar um projeto.
+  useEffect(() => {
+    const fromHash = () => {
+      if (!location.hash.startsWith(HASH)) return;
+      const slug = decodeURIComponent(location.hash.slice(HASH.length));
+      if (projects.some((p) => p.slug === slug)) setOpenSlug(slug);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, []);
+
+  const open = (slug: string) => {
+    history.replaceState(null, '', `${HASH}${slug}`);
+    setOpenSlug(slug);
   };
+  const close = useCallback(() => {
+    if (location.hash.startsWith(HASH)) history.replaceState(null, '', '#projetos');
+    setOpenSlug(null);
+  }, []);
 
   return (
-    <section className="section projects" id="projetos" aria-labelledby="projects-title">
-      <div className="shell projects-head">
-        <div>
-          <h2 id="projects-title" className="display section-title">
-            problemas reais, sistemas sob medida.
-          </h2>
-          <p className="section-lead">
-            {hasExamples
-              ? 'Os tipos de sistema que a SUNA constrói. Os projetos entregues entram aqui, com o resultado de cada um.'
-              : 'Projetos entregues pela SUNA. Cada um começou com uma conversa sobre a rotina do cliente.'}
-          </p>
-        </div>
-        <div className="rail-controls">
-          <button className="round-button" type="button" onClick={() => move(-1)} aria-label="Projeto anterior">
-            <Icon name="arrow-left" />
-          </button>
-          <button className="round-button" type="button" onClick={() => move(1)} aria-label="Próximo projeto">
-            <Icon name="arrow" />
-          </button>
-        </div>
+    <section className="section band-night-deep projects" id="projetos" aria-labelledby="projects-title">
+      <DuneEdge shape="fall" />
+      <div className="container">
+        <SectionHeader
+          id="projects-title"
+          index="04"
+          eyebrow="Portfólio"
+          title="projetos desenvolvidos."
+          lead={
+            hasDrafts
+              ? 'Os modelos abaixo mostram como cada projeto será apresentado. Os trabalhos entregues pela SUNA entram aqui, com problema, solução, arquitetura e resultados.'
+              : 'Trabalhos entregues pela SUNA. Abra cada projeto para ver o problema, a solução, a arquitetura e os resultados.'
+          }
+          inverse
+        />
+
+        {categories.length > 2 && (
+          <Reveal className="filters" role="group" aria-label="Filtrar projetos por categoria">
+            {categories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className="filter-chip"
+                aria-pressed={filter === c}
+                onClick={() => setFilter(c)}
+              >
+                {c}
+                <span className="filter-chip__count">
+                  {c === ALL ? projects.length : projects.filter((p) => p.category === c).length}
+                </span>
+              </button>
+            ))}
+          </Reveal>
+        )}
+
+        {visible.length === 0 ? (
+          <div className="projects__empty">
+            <RakeArt seed={2} width={800} height={260} tone="night" ember />
+            <p>Os primeiros projetos entram aqui em breve.</p>
+          </div>
+        ) : (
+          <>
+            {featured && (
+              <Reveal className="projects__featured">
+                <ProjectCard project={featured} index={projects.indexOf(featured)} onOpen={open} featured />
+              </Reveal>
+            )}
+            <ul className="projects__grid" aria-label="Projetos">
+              {rest.map((p, i) => (
+                <Reveal as="li" key={p.slug} delay={(i % 2) * 90}>
+                  <ProjectCard project={p} index={projects.indexOf(p)} onOpen={open} />
+                </Reveal>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
-      <ul className="rail" ref={railRef} tabIndex={0} aria-label="Projetos">
-        {projects.map((project, index) => (
-          <li className="project" key={index}>
-            <div className="project-image">
-              {project.image ? (
-                <img src={project.image} alt={project.imageAlt ?? ''} loading="lazy" />
-              ) : (
-                <>
-                  <ImageSlot index={index} />
-                  <span className="slot-label">imagem do projeto</span>
-                </>
-              )}
-              <span className="project-tag">
-                {project.category}
-                {project.placeholder ? ' · exemplo' : ''}
-              </span>
-            </div>
-            <div className="project-body">
-              <h3 className="project-name">{project.name}</h3>
-              <dl className="project-facts">
-                <div>
-                  <dt>Desafio</dt>
-                  <dd>{project.challenge}</dd>
-                </div>
-                <div>
-                  <dt>Resultado</dt>
-                  <dd>{project.result}</dd>
-                </div>
-              </dl>
-              <ul className="project-stack" aria-label="Tecnologias">
-                {project.stack.map((tech, n) => (
-                  <li key={n}>{tech}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ul>
+
+      <Dialog open={!!current} onClose={close} labelledBy="projeto-dialog-titulo" className="dialog--project">
+        {current && <ProjectDetail project={current} index={projects.indexOf(current)} />}
+      </Dialog>
     </section>
   );
 }
