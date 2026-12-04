@@ -64,7 +64,7 @@ export const projects: Project[] = [
       },
       {
         src: sigvcGaleria2,
-        alt: 'Tabela de pendência por disciplina, por série, com total e percentual sobre os alunos avaliados',
+        alt: 'Relatório de pendência por disciplina no celular, com o número de alunos abaixo da média em cada disciplina por série',
       },
     ],
   },
