@@ -9,6 +9,7 @@
 //   4. Mude `placeholder` para false.
 // Para adicionar alguém, acrescente um item; para remover, apague o item. A seção se reorganiza sozinha.
 import type { TeamMember } from './types';
+import rafaelFoto from '../assets/equipe/rafael-silva.webp';
 
 const slot = (n: number): TeamMember => ({
   id: `integrante-${n}`,
@@ -21,4 +22,18 @@ const slot = (n: number): TeamMember => ({
   placeholder: true,
 });
 
-export const team: TeamMember[] = [1, 2, 3, 4, 5, 6, 7].map(slot);
+export const team: TeamMember[] = [
+  {
+    id: 'rafael-silva',
+    name: 'Rafael Silva',
+    // [CONFIRMAR] título do cargo
+    role: 'Fundador · Backend e infraestrutura',
+    bio: 'Fundador da SUNA e estudante de Engenharia de Software na UNDB. Trabalha do backend à infraestrutura: APIs em Django, bancos PostgreSQL, ambientes em Docker e Linux, e plataformas como Moodle e Apache Superset em produção.',
+    photo: { src: rafaelFoto, alt: 'Retrato de Rafael Silva, de camisa branca, sorrindo' },
+    specialties: ['Backend', 'Infraestrutura e DevOps', 'Análise de dados', 'Gestão de projetos'],
+    technologies: ['Python', 'Django', 'PostgreSQL', 'Docker', 'Linux', 'Next.js', 'Moodle', 'Apache Superset'],
+    // Acrescente aqui: { network: 'github', url: '...' }, { network: 'linkedin', url: '...' }
+    links: [],
+  },
+  ...[2, 3, 4, 5, 6, 7].map(slot),
+];
