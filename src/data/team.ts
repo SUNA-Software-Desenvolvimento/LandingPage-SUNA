@@ -27,12 +27,12 @@ export const team: TeamMember[] = [
     id: 'rafael-silva',
     name: 'Rafael Silva',
     // [CONFIRMAR] título do cargo
-    role: 'Fundador · Backend e infraestrutura',
-    bio: 'Fundador da SUNA e estudante de Engenharia de Software na UNDB. Trabalha do backend à infraestrutura: APIs em Django, bancos PostgreSQL, ambientes em Docker e Linux, e plataformas como Moodle e Apache Superset em produção.',
+    role: 'Backend e DevOps',
+    bio: 'Estudante de Engenharia de Software na UNDB do 7° Período. Trabalha do backend à infraestrutura: APIs em Django, bancos PostgreSQL, ambientes em Docker e Linux, e plataformas como Moodle e Apache Superset em produção.',
     photo: { src: rafaelFoto, alt: 'Retrato de Rafael Silva, de camisa branca, sorrindo' },
     specialties: ['Backend', 'Infraestrutura e DevOps', 'Análise de dados', 'Gestão de projetos'],
     technologies: ['Python', 'Django', 'PostgreSQL', 'Docker', 'Linux', 'Next.js', 'Moodle', 'Apache Superset'],
-    // Acrescente aqui: { network: 'github', url: '...' }, { network: 'linkedin', url: '...' }
+    // Acrescente aqui: { network: 'github', url: 'https://github.com/hadesds' }, { network: 'linkedin', url: '...' }
     links: [],
   },
   ...[2, 3, 4, 5, 6, 7].map(slot),
