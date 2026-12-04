@@ -1140,9 +1140,8 @@
 }
 
 .projects__list {
-  --rows-gap: clamp(96px, 12vw, 176px);
   display: grid;
-  gap: var(--rows-gap);
+  gap: clamp(96px, 12vw, 176px);
 }
 
 .projects__empty {
@@ -1428,91 +1427,6 @@
   background: var(--suna-cereja);
   color: var(--suna-linho);
   transform: translate(2px, -2px);
-}
-
-/* Projetos alternam a faixa: os pares (02, 04…) ganham uma faixa clara de Linho
-   que vai de borda a borda da tela, com os cantos arredondados das folhas do site. */
-.project-row.is-day::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: calc(var(--rows-gap) / -2);
-  bottom: calc(var(--rows-gap) / -2);
-  left: calc(50% - 50vw);
-  right: calc(50% - 50vw);
-  border-radius: var(--radius-sheet);
-  background: var(--surface-day);
-  box-shadow: var(--inner-day);
-}
-
-.project-row.is-day {
-  color: var(--text-day);
-}
-
-.project-row.is-day .project-row__index {
-  color: var(--suna-cereja);
-}
-
-.project-row.is-day .project-row__rule {
-  background: var(--suna-cereja);
-}
-
-.project-row.is-day .project-row__summary {
-  color: var(--text-day);
-}
-
-.project-row.is-day .project-row__problem {
-  border-color: var(--line-day);
-  color: var(--text-day-muted);
-}
-
-.project-row.is-day .project-row__problem .label {
-  color: var(--text-day);
-}
-
-.project-row.is-day .badge--draft {
-  color: var(--suna-cereja);
-}
-
-.project-row.is-day .project-row__open {
-  border-color: var(--line-day-strong);
-  color: var(--suna-espresso);
-}
-
-.project-row.is-day .project-row__open-icon {
-  background: var(--suna-espresso);
-  color: var(--suna-linho);
-}
-
-.project-row.is-day:hover .project-row__open {
-  background: var(--suna-espresso);
-  color: var(--suna-linho);
-}
-
-.project-row.is-day:hover .project-row__open-icon {
-  background: var(--suna-cereja);
-}
-
-.project-row.is-day .project-row__open:focus-visible {
-  outline-color: var(--suna-cereja);
-}
-
-/* Palco claro: casca em Espresso translúcido, núcleo Linho/Manteiga com brilho Cereja suave */
-.project-row.is-day .project-row__stage {
-  border-color: var(--line-day);
-  background: rgba(68, 45, 29, 0.04);
-  box-shadow: var(--shadow-2);
-}
-
-.project-row.is-day .project-row__stage-core {
-  background:
-    radial-gradient(70% 60% at 50% 62%, rgba(162, 57, 49, 0.1), transparent 70%),
-    radial-gradient(120% 90% at 50% 0%, var(--linho-50), var(--manteiga-200) 65%);
-  box-shadow: var(--inner-day);
-}
-
-.project-row.is-day .project-row__device img {
-  filter: drop-shadow(0 26px 34px rgba(68, 45, 29, 0.28));
 }
 
 @media (max-width: 900px) {
