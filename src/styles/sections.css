@@ -1255,6 +1255,48 @@
   transform: translate(-6px, -6px);
 }
 
+/* Imagens reais com fundo transparente: os aparelhos flutuam direto sobre a faixa, sem moldura.
+   A sombra já vem na própria imagem. (A arte provisória continua com moldura.) */
+.project-row__main:has(> img) {
+  overflow: visible;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.project-row__crop:has(> img) {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.project-row__main > img,
+.project-row__crop > img {
+  object-fit: contain;
+}
+
+.project-row__collage:has(.project-row__main > img) .project-row__crop--a {
+  width: 40%;
+  right: -2%;
+  bottom: -4%;
+}
+
+.project-row__collage:has(.project-row__main > img) .project-row__crop--b {
+  width: 34%;
+  left: -3%;
+  top: -6%;
+}
+
+.project-row.is-flipped .project-row__collage:has(.project-row__main > img) .project-row__crop--a {
+  right: auto;
+  left: -2%;
+}
+
+.project-row.is-flipped .project-row__collage:has(.project-row__main > img) .project-row__crop--b {
+  left: auto;
+  right: -3%;
+}
+
 .project-row__tags {
   display: flex;
   flex-wrap: wrap;

@@ -4,6 +4,8 @@
 //   1. Coloque as imagens em src/assets/projetos/<slug>/ (capa 1600×1100, galeria-1 1000×1250, galeria-2 1000×1000).
 //   2. Importe-as aqui e acrescente o objeto na lista. A ordem da lista é a ordem no site.
 //   3. Em `results`, só resultados medidos e documentados.
+//   4. Imagens com fundo transparente ficam soltas na colagem. Se vierem com fundo escuro,
+//      rode: python3 scripts/mockups/recortar.py src/assets/projetos/<slug>
 import type { Project } from './types';
 
 import sigvcCapa from '../assets/projetos/sigvc/capa.webp';
