@@ -8,7 +8,7 @@ export function ProjectRow({ project, index, onOpen }: { project: Project; index
   const titleId = `projeto-${project.slug}-titulo`;
   const [second] = project.gallery ?? [];
   return (
-    <article className={`project-row${index % 2 ? ' is-flipped is-day' : ''}`} aria-labelledby={titleId}>
+    <article className={`project-row${index % 2 ? ' is-flipped' : ''}`} aria-labelledby={titleId}>
       {project.cover ? (
         // Imagens reais: palco em moldura dupla com o notebook dentro; o celular sai pela borda.
         <div className="project-row__collage is-real">
@@ -39,7 +39,7 @@ export function ProjectRow({ project, index, onOpen }: { project: Project; index
       <div className="project-row__body">
         <div className="project-row__tags">
           <span className="project-row__index">{String(index + 1).padStart(2, '0')}</span>
-          <Badge tone={index % 2 ? 'solid' : 'night'}>{project.category}</Badge>
+          <Badge tone="night">{project.category}</Badge>
           {project.placeholder && <Badge tone="draft">conteúdo provisório</Badge>}
         </div>
         <h3 id={titleId} className="project-row__name">
@@ -51,7 +51,7 @@ export function ProjectRow({ project, index, onOpen }: { project: Project; index
           <span className="label">Problema</span>
           {project.problem}
         </p>
-        <ChipList items={project.stack} max={5} tone={index % 2 ? 'outline' : 'night'} />
+        <ChipList items={project.stack} max={5} tone="night" />
         <button className="project-row__open" type="button" onClick={() => onOpen(project.slug)}>
           Ver projeto<span className="visually-hidden"> {project.name}</span>
           <span className="project-row__open-icon" aria-hidden="true">
