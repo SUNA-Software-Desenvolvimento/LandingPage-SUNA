@@ -1255,46 +1255,80 @@
   transform: translate(-6px, -6px);
 }
 
-/* Imagens reais com fundo transparente: os aparelhos flutuam direto sobre a faixa, sem moldura.
-   A sombra já vem na própria imagem. (A arte provisória continua com moldura.) */
-.project-row__main:has(> img) {
-  overflow: visible;
-  border-radius: 0;
-  box-shadow: none;
+/* Imagens reais: palco em moldura dupla (casca fina + núcleo quente) com o notebook dentro.
+   O celular sai pela borda do palco, à frente, como uma segunda camada. */
+.project-row__collage.is-real {
+  padding: 0 9% 9% 0;
 }
 
-.project-row__crop:has(> img) {
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
+.project-row.is-flipped .project-row__collage.is-real {
+  padding: 0 0 9% 9%;
 }
 
-.project-row__main > img,
-.project-row__crop > img {
+.project-row__stage {
+  padding: 8px;
+  border: 1px solid var(--line-night);
+  border-radius: var(--radius-xl);
+  background: rgba(249, 238, 217, 0.03);
+  box-shadow: var(--shadow-night);
+}
+
+.project-row__stage-core {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border-radius: calc(var(--radius-xl) - 8px);
+  background:
+    radial-gradient(70% 60% at 50% 62%, rgba(162, 57, 49, 0.22), transparent 70%),
+    radial-gradient(120% 90% at 50% 0%, var(--ink-800), var(--ink-900) 60%);
+  box-shadow: var(--inner-night);
+}
+
+/* Faixa de luz no topo do núcleo, como vidro sobre o palco */
+.project-row__stage-core::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(249, 238, 217, 0.05), transparent 30%);
+  pointer-events: none;
+}
+
+.project-row__stage-core img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  transform: scale(1.04);
+  transition: transform 1.4s var(--ease-out);
 }
 
-.project-row__collage:has(.project-row__main > img) .project-row__crop--a {
-  width: 40%;
-  right: -2%;
-  bottom: -4%;
+.project-row:hover .project-row__stage-core img {
+  transform: scale(1.08) translateY(-1%);
 }
 
-.project-row__collage:has(.project-row__main > img) .project-row__crop--b {
-  width: 34%;
-  left: -3%;
-  top: -6%;
+.project-row__device {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36%;
+  aspect-ratio: 4 / 5;
+  transition: transform var(--dur-slow) var(--ease-spring);
 }
 
-.project-row.is-flipped .project-row__collage:has(.project-row__main > img) .project-row__crop--a {
+.project-row__device img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+}
+
+.project-row.is-flipped .project-row__device {
   right: auto;
-  left: -2%;
+  left: 0;
 }
 
-.project-row.is-flipped .project-row__collage:has(.project-row__main > img) .project-row__crop--b {
-  left: auto;
-  right: -3%;
+.project-row:hover .project-row__device {
+  transform: translate(-4px, -10px) rotate(-1deg);
 }
 
 .project-row__tags {
@@ -1446,7 +1480,9 @@
 .project-detail__gallery figure {
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: var(--ink-950);
+  background:
+    radial-gradient(70% 60% at 50% 62%, rgba(162, 57, 49, 0.2), transparent 70%),
+    radial-gradient(120% 90% at 50% 0%, var(--ink-800), var(--ink-900) 60%);
 }
 
 .project-detail__gallery figure.is-main {
