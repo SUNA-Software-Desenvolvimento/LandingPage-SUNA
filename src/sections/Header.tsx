@@ -25,7 +25,14 @@ export function Header() {
         const r = el.getBoundingClientRect();
         return r.top <= probe && r.bottom > probe;
       });
-      setOnDay(!!band && /sheet--(day|alt)/.test(band.className));
+      // Faixas claras dentro de seções escuras (projetos pares) também contam.
+      const dayRow = Array.from(document.querySelectorAll<HTMLElement>('.project-row.is-day')).some((row) => {
+        const r = row.getBoundingClientRect();
+        const list = row.closest<HTMLElement>('.projects__list');
+        const half = list ? parseFloat(getComputedStyle(list).rowGap) / 2 : 0;
+        return r.top - half <= probe && r.bottom + half > probe;
+      });
+      setOnDay(dayRow || (!!band && /sheet--(day|alt)/.test(band.className)));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
