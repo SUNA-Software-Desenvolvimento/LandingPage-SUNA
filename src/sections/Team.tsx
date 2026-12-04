@@ -52,7 +52,7 @@ export function Team() {
           }
           lead={
             hasDrafts
-              ? 'Backend, frontend, dados e infraestrutura na mesma equipe. Os perfis abaixo são provisórios e recebem nomes, fotos e links reais em breve.'
+              ? 'Backend, frontend, dados e infraestrutura na mesma equipe. Os perfis marcados como provisórios recebem nomes, fotos e links reais em breve.'
               : 'Backend, frontend, dados e infraestrutura na mesma equipe. Seu projeto não depende de uma pessoa só.'
           }
           aside={
